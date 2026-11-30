@@ -2,7 +2,7 @@
 
 Five full-stack learning applications, each with its own Rails backend, React frontend, PostgreSQL/PostGIS database, API, tests, and Docker Compose configuration. The root npm workspace shares map, chart, authentication, and layout components without sharing application data.
 
-This is an **AI-assisted learning and portfolio project using synthetic application data**. Local verification uses real APIs, databases, and workers. Container builds and startup are verified in CI. The standalone browser editions are published at [https://efkopru.github.io/geospatial-web-lab/](https://efkopru.github.io/geospatial-web-lab/); the full-stack applications are not publicly hosted. Remote CI results are reported separately in [GitHub Actions](https://github.com/efkopru/geospatial-web-lab/actions).
+This is a **learning and portfolio project using synthetic application data**. Local verification uses real APIs, databases, and workers. Container builds and startup are verified in CI. The standalone browser editions are published at [https://efkopru.github.io/geospatial-web-lab/](https://efkopru.github.io/geospatial-web-lab/); the full-stack applications are not publicly hosted. Remote CI results are reported separately in [GitHub Actions](https://github.com/efkopru/geospatial-web-lab/actions).
 
 ## Documentation
 

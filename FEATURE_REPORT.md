@@ -6,7 +6,7 @@ Documentation edition: September 29, 2026. Application baseline: `ea887e2ded95e1
 
 This report explains the implemented features of five working geospatial web applications, with 21 screenshots captured from their local browser interfaces. Each chapter covers the purpose of the app, its controls, the normal workflow, permissions, background operations, validation, exports, and recovery behavior. Screenshot pages follow each application's feature explanation. The shared sign-in screen appears after the architecture chapter.
 
-The applications are an AI-assisted learning and portfolio project. All operational records, people, vehicles, parcels, infrastructure assets, and elevations are synthetic. Real basemaps supply geographic context. The examples demonstrate software behavior, not municipal operations, field measurements, regulatory conclusions, or measured business impact.
+The applications constitute a learning and portfolio project. All operational records, people, vehicles, parcels, infrastructure assets, and elevations are synthetic. Real basemaps supply geographic context. The examples demonstrate software behavior, not municipal operations, field measurements, regulatory conclusions, or measured business impact.
 
 The PDF uses portrait pages for explanations and landscape pages for screenshots. Its bookmarks provide navigation to chapters and topics. The Markdown edition retains the same explanations and full-resolution image files. Screenshots are actual browser captures, not design mockups or generated illustrations.
 
@@ -453,7 +453,7 @@ External deployment still requires host and origin settings, HTTPS, secure cooki
 
 ### Portfolio interpretation
 
-Describe the repository as an **AI-assisted learning and portfolio project using synthetic operational data**. Its evidence supports implementation of five integrated geospatial workflows and the recorded tests. It does not support claims of municipal deployment, production fleet tracking, field survey accuracy, business savings, user adoption, load-tested scale, or independent security certification.
+Describe the repository as a **learning and portfolio project using synthetic operational data**. Its evidence supports implementation of five integrated geospatial workflows and the recorded tests. It does not support claims of municipal deployment, production fleet tracking, field survey accuracy, business savings, user adoption, load-tested scale, or independent security certification.
 
 Screenshots document the running interface and the state visible at capture time. They complement source review and tests; they do not independently verify every backend branch. ArcGIS basemaps and SDK assets require network access, while full map and scene rendering requires suitable browser graphics support. The Cesium corridor's runtime assets are local and its elevations are synthetic.
 

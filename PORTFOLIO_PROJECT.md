@@ -12,7 +12,7 @@ Use sections 1 and 2 as public portfolio content. Sections 3 through 6 are imple
 | Subtitle | Five geospatial workflows, two application architectures |
 | Category | Geospatial Software Engineering |
 | Secondary category | Full-Stack Web Development |
-| Project type | AI-assisted personal learning and portfolio project |
+| Project type | Personal learning and portfolio project |
 | Data | Synthetic application records and geometry |
 | Date | September 2026 |
 | Proposed page route | `/projects/geospatial-web-lab/` |
@@ -26,7 +26,7 @@ Use sections 1 and 2 as public portfolio content. Sections 3 through 6 are imple
 
 ### Short card description
 
-Five geospatial applications covering service requests, data validation, simulated fleets, parcel scenarios, and 3D inspections. Built as an AI-assisted project, the suite compares Rails and PostGIS backends with standalone browser editions that retain interactive workflows and local persistence.
+Five geospatial applications covering service requests, data validation, simulated fleets, parcel scenarios, and 3D inspections. Developed as a learning project, the suite compares Rails and PostGIS backends with standalone browser editions that retain interactive workflows and local persistence.
 
 ### Search metadata
 
@@ -44,7 +44,7 @@ Geospatial Web Lab connects spatial data with the web workflows around it: repor
 
 The project contains five full-stack applications built with Ruby on Rails, React, PostgreSQL/PostGIS, ArcGIS Maps SDK, and CesiumJS. Each also has a separate standalone browser edition. The two editions make it possible to compare the same workflow using server-managed records and background jobs or browser-managed state and local calculations.
 
-This is an AI-assisted personal learning and portfolio project. Application records, routes, parcels, assets, and elevations are synthetic. External basemaps provide geographic context.
+This is a personal learning and portfolio project. Application records, routes, parcels, assets, and elevations are synthetic. External basemaps provide geographic context.
 
 ![Full-stack fleet monitor displaying synthetic routes, vehicle positions, and geofences](output/screenshots/feature-report/03-live-map.jpg)
 
@@ -158,7 +158,7 @@ These notes are for the person or agent updating the portfolio. Do not render th
 
 1. Read the destination portfolio's current project schema and conventions. Add one project named **Geospatial Web Lab**, with five applications and two editions. Preserve the site's existing typography, navigation, and project grouping.
 2. Use the card text and metadata from section 1. Map the proposed route to the site's routing conventions. Set `sourceUrl` to the public repository if the page should offer a "View source" button. Set `demoUrl` to the published standalone demo and label it as the standalone browser edition. Do not render empty links, `#` placeholders, localhost links, or inaccessible private-repository buttons.
-3. Use section 2 for the project page. Keep the AI-assisted description, synthetic-data labels, edition captions, and scope paragraph. If the page must be shorter, retain the overview, five-app summary, architecture comparison, and verification evidence.
+3. Use section 2 for the project page. Keep the project-type description, synthetic-data labels, edition captions, and scope paragraph. If the page must be shorter, retain the overview, five-app summary, architecture comparison, and verification evidence.
 4. Copy the selected images using section 4. Rewrite relative Markdown image paths to the portfolio's actual asset URLs. Existing repository-relative paths work here but will not automatically work in a different repository.
 5. Make the first image the main visual. Present the five standalone screenshots as a gallery with edition labels and readable expanded views. Full-page screenshots need `height: auto` and a contain-style presentation; avoid cropping away attribution or important controls. Use descriptive alt text, intrinsic dimensions, and lazy loading for images below the main visual.
 6. Implement the architecture comparison as a semantic table or an accessible responsive equivalent. Present tests by edition. Do not add assertions, manual checks, screenshots, and automated tests into a single total.
@@ -175,7 +175,7 @@ Adapt these fields to the existing portfolio schema. This is example content, no
   "title": "Geospatial Web Lab",
   "subtitle": "Five geospatial workflows, two application architectures",
   "category": "Geospatial Software Engineering",
-  "projectType": "AI-assisted personal learning and portfolio project",
+  "projectType": "Personal learning and portfolio project",
   "date": "2026-09",
   "dataType": "Synthetic application data",
   "editions": ["Full-stack", "Standalone browser"],
@@ -208,7 +208,7 @@ Keep map attribution visible. Identify the edition beside every image. Counts an
 | Use | Do not substitute |
 | --- | --- |
 | Five applications with full-stack and standalone editions | Ten unrelated products |
-| AI-assisted personal learning and portfolio project | A client engagement or independently authored production system |
+| Personal learning and portfolio project | A client engagement or independently authored production system |
 | Simulated fleet replay | Operational GPS tracking or real-time transit integration |
 | Database-enforced immutable full-stack dataset versions | Tamper-proof standalone browser records |
 | Standalone role simulation | Authentication or protected multi-user access |
@@ -228,7 +228,7 @@ Original application source baseline: `fdee951a948d64ee0298b0904a626e6042b4504d`
 
 | Reference | What it supports |
 | --- | --- |
-| [Full-stack project summary](PROJECT_SUMMARY.md) | Purpose, architecture, implementation evidence, and AI-assisted framing |
+| [Full-stack project summary](PROJECT_SUMMARY.md) | Purpose, architecture, implementation evidence, and project framing |
 | [Full-stack verification](VERIFICATION.md) | Recorded backend, frontend, browser, build, recovery and container checks, and full-stack benchmarks |
 | [Illustrated feature report](FEATURE_REPORT.md) | Detailed full-stack features and screenshot provenance |
 | [Standalone setup](standalone/README.md) | Requirements, local use, storage behavior, builds, and preview commands |

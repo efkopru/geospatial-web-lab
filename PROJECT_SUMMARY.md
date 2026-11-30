@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-Geospatial Web Lab is an AI-assisted learning project containing five working full-stack applications. It connects Ruby on Rails, JavaScript, React, PostgreSQL/PostGIS, background jobs, and interactive mapping through complete user workflows.
+Geospatial Web Lab is a learning project containing five working full-stack applications. It connects Ruby on Rails, JavaScript, React, PostgreSQL/PostGIS, background jobs, and interactive mapping through complete user workflows.
 
 The project uses synthetic business records and geometry. Evidence covers implementation and local verification, with no claims of adoption, production traffic, business savings, or operational deployment.
 
@@ -64,7 +64,7 @@ ArcGIS basemaps and SDK assets require internet access. Cesium uses synthetic el
 
 ## Copy-ready portfolio text
 
-> Geospatial Web Lab is an AI-assisted learning project comprising five Rails and React applications with PostgreSQL/PostGIS, ArcGIS, and CesiumJS. It explores mapped service requests, GeoJSON quality review, simulated fleet monitoring, parcel calculations, and 3D inspections. The implementation includes authenticated APIs, background jobs, live updates, reproducible exports, and regression tests. Recorded local verification covers 109 backend tests, 44 frontend tests, 13 browser scenarios, and five frontend builds. Standalone browser editions are published as a static demo; the full-stack applications are not publicly hosted.
+> Geospatial Web Lab is a learning project comprising five Rails and React applications with PostgreSQL/PostGIS, ArcGIS, and CesiumJS. It explores mapped service requests, GeoJSON quality review, simulated fleet monitoring, parcel calculations, and 3D inspections. The implementation includes authenticated APIs, background jobs, live updates, reproducible exports, and regression tests. Recorded local verification covers 109 backend tests, 44 frontend tests, 13 browser scenarios, and five frontend builds. Standalone browser editions are published as a static demo; the full-stack applications are not publicly hosted.
 
 - Implemented workflows connect spatial databases, background processing, and linked map interfaces.
 - Two audit passes addressed session revocation, asynchronous failure handling, stale edits, and spatial edge cases.
