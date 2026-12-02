@@ -49,7 +49,7 @@ Visual evidence in ignored `.runtime/`: `parcels-desktop.png`, `parcels-mobile.p
 
 ## Container verification (October 1, 2026)
 
-The [container workflow](.github/workflows/containers.yml) ran `scripts/container-smoke.sh` for all five projects on GitHub Actions (`ubuntu-24.04`, [run 36921811790](https://github.com/efkopru/geospatial-web-lab/actions/runs/36921811790)). Every project built its backend and frontend images and started PostGIS, Redis, migrations, the API, the Sidekiq worker and nginx. Each project then passed these checks:
+The [container workflow](.github/workflows/containers.yml) ran `scripts/container-smoke.sh` for all five projects on GitHub Actions (`ubuntu-24.04`) on October 1, 2026. Every project built its backend and frontend images and started PostGIS, Redis, migrations, the API, the Sidekiq worker and nginx. Each project then passed these checks:
 
 - migrations completed as the restricted application role
 - the frontend bundle, `/up` and `/api/session` responded through nginx
@@ -67,7 +67,7 @@ The [benchmark workflow](.github/workflows/fullstack-benchmark.yml) starts each 
 - read throughput with 10 concurrent clients
 - the time from the request that queues a Sidekiq job until polling shows it finished
 
-Runs used GitHub-hosted `ubuntu-24.04` runners, with every service of one app on a single runner. Data Quality results come from [run 36930398798](https://github.com/efkopru/geospatial-web-lab/actions/runs/36930398798), after the fix below. The other apps come from [run 36929216260](https://github.com/efkopru/geospatial-web-lab/actions/runs/36929216260).
+Runs used GitHub-hosted `ubuntu-24.04` runners, with every service of one app on a single runner. Data Quality results come from a run made after the fix below. The other apps come from an earlier run on the same day, October 1, 2026.
 
 | App | Operation | Data size | Result |
 | --- | --- | --- | --- |
@@ -169,7 +169,7 @@ After the issue fixes merged (#23), inspection profile runs gained the same aban
 
 - Root Vitest passed 58 tests across 13 files; the standalone editions passed 71 domain and storage tests and 10 interface tests. ESLint reported no problems and Brakeman no warnings.
 - The profile-run tests interrupt a run mid-build, resume it through retry and check it completes. They also hold the job's advisory lock from a second database session to confirm a live worker is neither restarted nor processed twice. Both failed against the code before the fix.
-- The full-stack CI run on `main` at 97e08fb, before this change, passed all 13 Playwright scenarios ([run 39085540292](https://github.com/efkopru/geospatial-web-lab/actions/runs/39085540292)).
+- The full-stack CI run on `main` at 97e08fb on October 17, 2026, before this change, passed all 13 Playwright scenarios.
 
 ## Storage limits (October 17, 2026)
 

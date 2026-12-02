@@ -224,7 +224,7 @@ The source repository was private while this document was first prepared and was
 
 ## 6. Maintainer evidence references
 
-Original application source baseline: `fdee951a948d64ee0298b0904a626e6042b4504d`. The October 1 refresh covers the work merged afterwards: backup restore, storage limits, record-level standalone storage, container CI and benchmarks. The current local counts come from the [October 20 ownership record](VERIFICATION.md#profile-ownership-and-publication-october-20-2026). The separate [full-stack CI run on `main` at a07a51b](https://github.com/efkopru/geospatial-web-lab/actions/runs/39089815144) passed before the per-account ownership change. The [publication workflow at a07a51b](https://github.com/efkopru/geospatial-web-lab/actions/runs/39089819802) deployed and checked the standalone demo on October 17, 2026, America/Chicago. Refresh release references after publishing later source changes.
+Original application source baseline: `fdee951a948d64ee0298b0904a626e6042b4504d`. The October 1 refresh covers the work merged afterwards: backup restore, storage limits, record-level standalone storage, container CI and benchmarks. The current local counts come from the [October 20 ownership record](VERIFICATION.md#profile-ownership-and-publication-october-20-2026). The separate full-stack CI run on `main` at a07a51b (October 17, 2026, America/Chicago) passed before the per-account ownership change. The [publication workflow at a07a51b](https://github.com/efkopru/geospatial-web-lab/actions/runs/39089819802) deployed and checked the standalone demo on October 17, 2026, America/Chicago. Refresh release references after publishing later source changes.
 
 | Reference | What it supports |
 | --- | --- |

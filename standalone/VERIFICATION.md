@@ -138,7 +138,7 @@ The standalone editions are published at [https://efkopru.github.io/geospatial-w
 
 Its first deployment attempt failed because Pages had not been enabled. Once the repository was public and Pages was enabled, a rerun deployed the site. Pages was set to "Deploy from a branch", though, so GitHub's own branch build replaced the demo a minute later with a Jekyll rendering of the repository. The first browser check caught this. After the source was changed to GitHub Actions, [run 36936442399](https://github.com/efkopru/geospatial-web-lab/actions/runs/36936442399) republished the demo. The publish workflow now stops unless the Pages source is GitHub Actions.
 
-The [browser check](https://github.com/efkopru/geospatial-web-lab/actions/runs/36936342531) then opened the live site in Chromium on a GitHub-hosted runner:
+The [browser check](../.github/workflows/standalone-browser-check.yml), run on October 1, 2026, then opened the live site in Chromium on a GitHub-hosted runner:
 
 | App | Workflow | Result |
 | --- | --- | --- |
