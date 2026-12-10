@@ -197,7 +197,7 @@ Docker Desktop's engine failed to start in the original audit environment, so co
 
 The ArcGIS basemap and SDK asset delivery need internet access. Business records remain in the local application databases. Cesium corridor data and elevations are synthetic, with no terrain-service token required. Browser rendering requires WebGL.
 
-Reproduce checks using the commands in the root README and project-specific READMEs. Startup migrates existing databases without running demo seeds. Seeding is an explicit separate action. [AUDIT.md](AUDIT.md) lists the corrected defects.
+Reproduce checks using the commands in the root [DETAILS.md](DETAILS.md#verification) and project-specific READMEs. Startup migrates existing databases without running demo seeds. Seeding is an explicit separate action. [AUDIT.md](AUDIT.md) lists the corrected defects.
 
 The first audit recorded 94 backend tests, 36 frontend tests, and 12 browser scenarios. The figures above include the [second audit](AUDIT_SECOND_PASS.md). Its parcel concurrency test was additionally verified with the original failing random seed, 4284, after narrowing an overly broad test hook.
 

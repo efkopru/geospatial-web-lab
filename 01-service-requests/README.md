@@ -12,7 +12,7 @@ docker compose up --build -d
 docker compose exec api bundle exec rails db:seed
 ```
 
-Open `http://localhost:5171`. The Compose stack includes PostgreSQL with PostGIS, Redis, the Rails API, a background worker, and the built frontend. The frontend build uses shared components from the repository root, so keep this folder within the repository. See the root README for the native development workflow and deployment configuration.
+Open `http://localhost:5171`. The Compose stack includes PostgreSQL with PostGIS, Redis, the Rails API, a background worker, and the built frontend. The frontend build uses shared components from the repository root, so keep this folder within the repository. See the root [DETAILS.md](../DETAILS.md) for the native development workflow and deployment configuration.
 
 Demo accounts use password `Learning123!`:
 

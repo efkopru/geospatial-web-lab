@@ -77,4 +77,4 @@ ArcGIS basemaps and SDK assets require internet access. Cesium uses synthetic el
 - Record the repository revision and successful remote CI run before presenting CI status as evidence.
 - Verify container execution and hosting before adding a live-demo link.
 
-Use [README.md](README.md) for setup and architecture, and [HOW_TO_USE.md](HOW_TO_USE.md) for operating the applications.
+Use [DETAILS.md](DETAILS.md) for setup and architecture, and [HOW_TO_USE.md](HOW_TO_USE.md) for operating the applications.

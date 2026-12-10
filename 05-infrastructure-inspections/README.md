@@ -13,7 +13,7 @@ Full-stack Rails and React application for a synthetic foothills utility corrido
 
 ## Run
 
-See the repository root README for prerequisites, local development, and deployment. The Docker workflow from this folder is:
+See the repository root [DETAILS.md](../DETAILS.md) for prerequisites, local development, and deployment. The Docker workflow from this folder is:
 
 ```powershell
 node ../scripts/configure-env.mjs

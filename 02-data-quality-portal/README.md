@@ -15,7 +15,7 @@ docker compose exec api bundle exec rails db:seed
 
 Open http://localhost:5172. Sign in as `staff@example.test` or `reporter@example.test`, password `Learning123!`. The seed creates one approved clean inventory and one dataset with deliberate errors. These accounts are for local learning. Replace them and configure HTTPS, secure cookies, secrets, backups, and host/origin allowlists before hosting a public instance.
 
-The root workspace README covers prerequisites, combined frontend builds, environment configuration, and each application's port. The container database is PostgreSQL 17 with PostGIS; Redis serves the Sidekiq queue and Action Cable. Seeds run validation synchronously. Notification delivery failures are logged without invalidating committed processing; the client also polls authoritative state.
+The root workspace [DETAILS.md](../DETAILS.md) covers prerequisites, combined frontend builds, environment configuration, and each application's port. The container database is PostgreSQL 17 with PostGIS; Redis serves the Sidekiq queue and Action Cable. Seeds run validation synchronously. Notification delivery failures are logged without invalidating committed processing; the client also polls authoritative state.
 
 ## Exercise the workflow
 
