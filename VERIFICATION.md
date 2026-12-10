@@ -321,3 +321,7 @@ The second part of the November review: limits on what one client can make the s
 - PDF footers now show the day each PDF was built instead of a fixed edition date; the README, HOW_TO_USE and PROJECT_SUMMARY PDFs were rebuilt.
 - Not verified locally: the container images with the new privilege limits, the new smoke-test steps, the pinned actions in the publishing workflow, and how Dependabot applies the new configuration. The container workflow covers the first two on the pull request.
 - First container run on GitHub Actions: the data quality, fleet, parcel and inspection stacks passed with the new privilege limits, log rotation and request-size checks. The service-request stack failed in the smoke test itself: its 200 KB probe of the import route was not valid JSON, Rails quoted 32 characters of it in a parse error, and the step's search of the API log found them. The probe now sends valid JSON; in the test environment the log then held the body's size and none of its content.
+
+## README summary: December 10, 2026
+
+- The README now gives a short summary, and DETAILS.md keeps the previous README text. The README and PROJECT_SUMMARY PDFs were rebuilt; their extracted text matched the Markdown sources word for word. HOW_TO_USE.pdf, whose source did not change, keeps its November 16 build.
