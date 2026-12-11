@@ -1,4 +1,4 @@
-"""Build matching PDF editions of the three project Markdown documents.
+"""Build matching PDF editions of the four project Markdown documents.
 
 Run from any directory: python scripts/build-docs.py
 Requires ReportLab. Optional QA uses pypdf and pdfplumber separately.
@@ -29,7 +29,8 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILT = date.today().isoformat()
 OUTPUT = ROOT / "output" / "pdf"
 DOCS = {
-    "README.md": ("Project overview", "Architecture, setup, and verification"),
+    "README.md": ("Project overview", "Summary and quick start"),
+    "DETAILS.md": ("Project details", "Architecture, setup, and verification"),
     "HOW_TO_USE.md": ("How to use", "Setup, workflows, and recovery"),
     "PROJECT_SUMMARY.md": ("Project summary", "Portfolio preparation edition"),
 }

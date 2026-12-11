@@ -325,3 +325,8 @@ The second part of the November review: limits on what one client can make the s
 ## README summary: December 10, 2026
 
 - The README now gives a short summary, and DETAILS.md keeps the previous README text. The README and PROJECT_SUMMARY PDFs were rebuilt; their extracted text matched the Markdown sources word for word. HOW_TO_USE.pdf, whose source did not change, keeps its November 16 build.
+
+## PDF edition of DETAILS.md: December 11, 2026
+
+- The documentation builder now also builds DETAILS.pdf, so the complete write-up has a PDF edition again, and the README PDF is now subtitled "Summary and quick start". The README and PROJECT_SUMMARY PDFs were rebuilt because their links to DETAILS.md now open DETAILS.pdf.
+- Extracted text and link targets were compared with the earlier builds. DETAILS.pdf matched the November 29 README.pdf, the last PDF of the full write-up, apart from its title, page headers and footers, opening sentence and Documentation table, and the rebuild sentence, which now counts four PDFs. The README and PROJECT_SUMMARY PDFs differed from their December 10 builds only in those links, the README subtitle and the build date. HOW_TO_USE.pdf, rebuilt for the comparison, differed only in its build date and keeps its November 16 build. FEATURE_REPORT.pdf does not use the builder's document list and was not rebuilt.

@@ -11,13 +11,14 @@ This is a **learning and portfolio project using synthetic application data**. L
 
 | Document | Purpose |
 | --- | --- |
-| [README](README.md) | Project overview, architecture, setup reference, and verification boundaries |
+| [README](README.md) | Short summary and quick start |
+| [Project details](DETAILS.md) | Architecture, setup reference, and verification boundaries |
 | [How to use](HOW_TO_USE.md) | Complete prerequisites, permissions, five application workflows, tests, and recovery |
 | [Project summary](PROJECT_SUMMARY.md) | Evidence-based portfolio narrative and copy-ready project description |
 
 Matching PDF editions are in `output/pdf/`. Detailed evidence remains in [VERIFICATION.md](VERIFICATION.md), [AUDIT.md](AUDIT.md), and [AUDIT_SECOND_PASS.md](AUDIT_SECOND_PASS.md). Application-specific READMEs are linked below.
 
-Edit the Markdown sources first, then rebuild all three PDFs with `python scripts/build-docs.py`. The builder requires Python and ReportLab.
+Edit the Markdown sources first, then rebuild all four PDFs with `python scripts/build-docs.py`. The builder requires Python and ReportLab.
 
 Ten local application screenshots are included in `output/screenshots/`, including mobile layouts. [Service request details](output/screenshots/service-requests-details.jpg) and [fleet replay](output/screenshots/fleet-monitor-replay.jpg) show synthetic workflows. Third-party reference captures and duplicate screenshot ZIPs remain local.
 
