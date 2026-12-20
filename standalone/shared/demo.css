@@ -1,0 +1,27 @@
+/* The strip above each standalone app: which demo role is active and what to do with local data.
+   Every control in it has the same height and sits on one centre line. */
+.demo-bar {
+  --control: 32px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px;
+  padding: 7px var(--gutter); background: #ececec; color: #2b2e33;
+  border-bottom: 1px solid #cfcfcf; font-family: system-ui, sans-serif; font-size: 13px;
+}
+.demo-bar > p { flex: 1 1 300px; margin: 0; line-height: 1.35; }
+.demo-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.demo-role { display: flex; align-items: center; gap: 8px; margin-right: 8px; white-space: nowrap; }
+.demo-bar select { width: auto; max-width: 210px; padding: 0 6px 0 9px; border-radius: 4px; border-color: #8d9197; background: #fff; color: #16181b; font-size: 13px; }
+.demo-bar button { padding: 0 10px; border: 1px solid #b4b7bb; border-radius: 4px; background: #fff; color: #16181b; font-family: inherit; font-size: 13px; font-weight: 500; }
+.demo-bar button, .demo-bar a { white-space: nowrap; }
+.demo-bar a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 4px; color: inherit; }
+.demo-dialog {
+  position: fixed; z-index: 10000; top: 20%; left: 50%; transform: translateX(-50%);
+  width: min(520px, 100vw - 32px); padding: 24px; background: #fff; color: #16181b;
+  border: 1px solid #16181b; border-radius: var(--radius); box-shadow: 0 0 0 100vmax #0c0d0f8c;
+}
+.demo-dialog div { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 760px) {
+  .demo-tools { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .demo-role { grid-column: 1 / -1; margin: 0; }
+  .demo-bar select { flex: 1; max-width: none; font-size: 16px; }
+  .demo-bar a { grid-column: 1 / -1; padding: 0; }
+}

@@ -1,0 +1,108 @@
+/* The portal looks like a check print: black on white, ruled, with a red pen for whatever has to go
+   back. Red means "rejected" and nothing else. */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap');
+:root {
+  --font: 'Libre Franklin', 'Franklin Gothic Medium', system-ui, sans-serif;
+  --mono: 'Source Code Pro', ui-monospace, Consolas, monospace;
+  --ink: #111;
+  --muted: #5a5a5a;
+  --line: #d9d9d9;
+  --line-control: #8c8c8c;
+  --sunken: #f5f5f5;
+  --accent: #111;
+  --tint: #f0f0f0;
+  --head: #fff;
+  --head-line: #d9d9d9;
+  --entry: #111;
+  --on-entry: #fff;
+  --bad: #d0241b;
+  --bad-tint: #fff;
+  --radius: 0px;
+}
+.app-header { border-bottom: 3px solid var(--ink); }
+.app-title h1 { font-weight: 800; letter-spacing: -.02em; }
+.stat strong { font-weight: 700; }
+.stat:last-child strong { color: var(--bad); }
+.badge { font-weight: 600; }
+.badge.failed { color: var(--bad); }
+.notice { border-color: var(--ink); background: #fff; }
+
+.dq-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: start; }
+.dq-library { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.dq-library h2 { font-size: 16px; }
+.dq-dataset:focus-visible { outline-offset: -3px; }
+.dq-dataset {
+  display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 2px; width: 100%; padding: 12px 0 12px 14px;
+  border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); text-align: left; font-weight: 400; line-height: 1.4;
+}
+.dq-dataset:last-child { border-bottom: 1px solid var(--line); }
+.dq-dataset:hover { background: var(--sunken); filter: none; }
+.dq-dataset[aria-pressed=true] { background: var(--ink); color: #fff; }
+.dq-dataset[aria-pressed=true] small { color: #d0d0d0; }
+.dq-dataset strong { font-size: 15px; font-weight: 700; }
+
+.dq-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.dq-head h2 { display: inline; margin: 0 14px 0 0; font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+.dq-head .badge { font-size: 15px; }
+
+.dq-strip { display: flex; flex-wrap: wrap; gap: 2px; margin: 20px 0 12px; }
+.dq-strip span { width: 9px; height: 14px; background: #bdbdbd; cursor: pointer; }
+.dq-strip .rejected { background: var(--bad); }
+.dq-strip .waiting { background: none; box-shadow: inset 0 0 0 1px var(--line); cursor: default; }
+.dq-strip.numbered { gap: 4px; }
+.dq-strip.numbered span {
+  flex: 1 1 34px; max-width: 220px; height: 64px; padding: 4px 8px;
+  background: #fff; border: 1.5px solid var(--ink); font-family: var(--mono); font-size: 16px; font-weight: 600;
+}
+.dq-strip.numbered .rejected {
+  border-color: var(--bad); color: var(--bad);
+  background: linear-gradient(to top right, transparent calc(50% - 1.25px), var(--bad) calc(50% - 1.25px) calc(50% + 1.25px), transparent calc(50% + 1.25px)), #fff;
+}
+.dq-strip.numbered .waiting { border-color: var(--line); box-shadow: none; }
+.dq-strip .selected { outline: 3px solid var(--ink); outline-offset: 1px; }
+.dq-result { max-width: none; margin-bottom: 0; }
+.dq-rejects { color: var(--bad); }
+
+.dq-review { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr); gap: 32px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--ink); }
+.dq-review h3, .dq-records h3 { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.dq-map .geo-map, .dq-map .map-loading { height: 380px; border-color: var(--ink); }
+.dq-acknowledge { display: flex; gap: 10px; margin: 0 0 16px; padding: 12px; border: 1.5px solid var(--bad); font-size: 14px; line-height: 1.45; }
+.dq-acknowledge input { margin-top: 2px; }
+.dq-version { margin: 8px 0 0; }
+.dq-version > div { display: grid; grid-template-columns: 80px minmax(0, 1fr); padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.dq-version dt { color: var(--muted); }
+.dq-version dd { margin: 0; overflow-wrap: anywhere; }
+
+.dq-records { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--ink); }
+.dq-show { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.dq-show select { width: auto; }
+.dq-records .table-wrap { max-height: 460px; margin-top: 8px; }
+.dq-records td:first-child { font-family: var(--mono); }
+.dq-records td:nth-child(2) { font-family: var(--mono); font-size: 13px; }
+.dq-records td small { font-family: var(--font); }
+.dq-records tr.rejected td:last-child { color: var(--bad); font-weight: 600; }
+.dq-records tr.selected { box-shadow: inset 0 0 0 2px var(--ink); }
+.dq-records details { margin-top: 16px; }
+.dq-records summary { cursor: pointer; font-weight: 600; }
+.dq-records pre { max-height: 300px; margin: 10px 0 0; padding: 14px; overflow: auto; border: 1px solid var(--line); background: var(--sunken); }
+
+.dq-upload { margin-bottom: 32px; padding: 20px 22px; border: 1.5px solid var(--ink); }
+.dq-upload h2 { font-size: 24px; font-weight: 800; }
+.dq-samples { align-items: center; margin-bottom: 16px; }
+.dq-drop { margin-bottom: 16px; padding: 20px; border: 1.5px dashed var(--line-control); }
+.dq-drop.dragging { border-color: var(--ink); background: var(--sunken); }
+.dq-drop .field { margin: 0; }
+.dq-drop p { margin: 12px 0 0; }
+.grid-two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+@media (max-width: 1000px) {
+  .dq-layout { grid-template-columns: 1fr; gap: 24px; }
+  .dq-library { position: static; max-height: 320px; }
+  .dq-review { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .grid-two { grid-template-columns: 1fr; gap: 0; }
+  .dq-strip.numbered span { height: 46px; }
+  .dq-map .geo-map, .dq-map .map-loading { height: 320px; }
+  .dq-records table { min-width: 620px; }
+}

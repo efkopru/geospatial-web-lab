@@ -28,8 +28,8 @@ export default function CorridorViewer({ assets, selectedId, onSelect, exaggerat
         requestRenderMode: true, maximumRenderTimeChange: Infinity,
         contextOptions: { webgl: { alpha: false, antialias: true } }
       });
-      viewer.scene.globe.baseColor = Color.fromCssColorString('#d8e0d2');
-      viewer.scene.backgroundColor = Color.fromCssColorString('#172a2f');
+      viewer.scene.globe.baseColor = Color.fromCssColorString('#a6a9a3');
+      viewer.scene.backgroundColor = Color.fromCssColorString('#e9eae7');
       viewer.scene.globe.enableLighting = false;
       viewer.scene.globe.depthTestAgainstTerrain = true;
       viewer.scene.screenSpaceCameraController.minimumZoomDistance = 10;
@@ -58,12 +58,12 @@ export default function CorridorViewer({ assets, selectedId, onSelect, exaggerat
       const next = assets[index + 1];
       const offset = 0.00022;
       const coordinates = [asset.longitude, asset.latitude - offset, displayedGround(asset), next.longitude, next.latitude - offset, displayedGround(next), next.longitude, next.latitude + offset, displayedGround(next), asset.longitude, asset.latitude + offset, displayedGround(asset)];
-      viewer.entities.add({ polygon: { hierarchy: new PolygonHierarchy(Cartesian3.fromDegreesArrayHeights(coordinates)), perPositionHeight: true, material: Color.fromCssColorString(index % 2 ? '#90ab8d' : '#9fb497'), outline: false } });
-      viewer.entities.add({ polyline: { positions: Cartesian3.fromDegreesArrayHeights([asset.longitude, asset.latitude, displayedGround(asset) + 0.6, next.longitude, next.latitude, displayedGround(next) + 0.6]), width: 2, material: Color.fromCssColorString('#dbe5d6') } });
+      viewer.entities.add({ polygon: { hierarchy: new PolygonHierarchy(Cartesian3.fromDegreesArrayHeights(coordinates)), perPositionHeight: true, material: Color.fromCssColorString(index % 2 ? '#c6c8c3' : '#d0d2cd'), outline: false } });
+      viewer.entities.add({ polyline: { positions: Cartesian3.fromDegreesArrayHeights([asset.longitude, asset.latitude, displayedGround(asset) + 0.6, next.longitude, next.latitude, displayedGround(next) + 0.6]), width: 2, material: Color.WHITE } });
     });
     assets.forEach((asset) => {
       const active = asset.id === selectedId;
-      const color = Color.fromCssColorString(asset.critical_inspections ? '#ef4444' : asset.open_inspections ? '#f59e0b' : '#267b91');
+      const color = Color.fromCssColorString(asset.critical_inspections ? '#9c1010' : asset.open_inspections ? '#f04e12' : '#2a2c2e');
       const base = displayedGround(asset);
       const height = asset.structure_height_m * exaggeration;
       const common = { properties: { assetId: asset.id } };
@@ -75,7 +75,7 @@ export default function CorridorViewer({ assets, selectedId, onSelect, exaggerat
       }
       viewer.entities.add({ ...common, id: `asset-${asset.id}`, position: Cartesian3.fromDegrees(asset.longitude, asset.latitude, base + height + 2),
         point: { pixelSize: active ? 12 : 7, color, outlineColor: Color.WHITE, outlineWidth: active ? 3 : 1, disableDepthTestDistance: Number.POSITIVE_INFINITY },
-        label: { show: showLabels && (!compact || active), text: `${asset.asset_code}\n${asset.structure_height_m} m`, font: active ? 'bold 13px sans-serif' : '12px sans-serif', fillColor: Color.WHITE, style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.fromCssColorString('#1b3039'), outlineWidth: 4, verticalOrigin: VerticalOrigin.BOTTOM, showBackground: true, backgroundColor: Color.fromCssColorString('#1b3039').withAlpha(0.72), pixelOffset: new Cartesian2(0, -16), distanceDisplayCondition: new DistanceDisplayCondition(0, 15000), disableDepthTestDistance: Number.POSITIVE_INFINITY }
+        label: { show: showLabels && (!compact || active), text: `${asset.asset_code}\n${asset.structure_height_m} m`, font: active ? 'bold 13px sans-serif' : '12px sans-serif', fillColor: Color.WHITE, style: LabelStyle.FILL_AND_OUTLINE, outlineColor: Color.fromCssColorString('#1c1d1e'), outlineWidth: 2, verticalOrigin: VerticalOrigin.BOTTOM, showBackground: true, backgroundColor: active ? Color.fromCssColorString('#1c1d1e') : Color.fromCssColorString('#4a4d50').withAlpha(0.9), pixelOffset: new Cartesian2(0, -16), distanceDisplayCondition: new DistanceDisplayCondition(0, 15000), disableDepthTestDistance: Number.POSITIVE_INFINITY }
       });
     });
     if (!initialView.current) {

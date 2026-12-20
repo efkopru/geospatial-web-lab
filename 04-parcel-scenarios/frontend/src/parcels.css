@@ -1,0 +1,80 @@
+/* Zoning maps colour housing yellow, so yellow stands for the proposal everywhere here: the
+   selected parcels, the block model and the result bars. Lines are drawn in ink, as on a plat. */
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap');
+:root {
+  --font: 'Jost', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  --ink: #1d1d1b;
+  --muted: #5d5c57;
+  --line: #d8d7d2;
+  --line-control: #1d1d1b;
+  --sunken: #f4f3ef;
+  --accent: #1d1d1b;
+  --tint: #fff3b8;
+  --head: #ffcd00;
+  --on-head: #1d1d1b;
+  --head-muted: #3d3921;
+  --head-line: #1d1d1b59;
+  --radius: 0px;
+  --over: #c8321f;
+}
+:root { font-size: 16px; }
+.app-title h1 { font-size: 34px; font-weight: 600; letter-spacing: -.015em; }
+.stat strong { font-size: 30px; font-weight: 600; }
+.pc-live { color: var(--head-muted); }
+.app-header .secondary { background: transparent; }
+.app-footer, table, .notice, .empty { font-size: 15px; }
+h2 { font-size: 25px; font-weight: 600; }
+h3 { font-size: 19px; font-weight: 600; }
+
+.pc-layout { display: grid; grid-template-columns: minmax(320px, 430px) minmax(0, 1fr); gap: 36px; align-items: start; }
+.pc-build h2 { margin: 4px 0 0; }
+.pc-massing { display: block; width: 100%; height: auto; margin: 0 0 12px; }
+.pc-massing polygon { stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.pc-massing text { fill: var(--ink); font: 500 15px var(--font); }
+.pc-massing .pc-strong { font-size: 19px; font-weight: 600; }
+.pc-lot { fill: #e9e8e2; }
+.pc-left { fill: #ffcd00; }
+.pc-right { fill: #d9a800; }
+.pc-roof { fill: #ffe36b; }
+.pc-floor.over .pc-left { fill: #e0533f; }
+.pc-floor.over .pc-right { fill: #b02a19; }
+.pc-roof.over { fill: #f08a7a; }
+.pc-massing .pc-limit { fill: none; stroke-width: 1.75; stroke-dasharray: 6 4; }
+.pc-leader { fill: none; stroke: var(--ink); stroke-width: 1; }
+.pc-calculate { width: 100%; min-height: 48px; font-size: 17px; }
+.pc-build form .muted { margin: 10px 0 18px; font-size: 14px; }
+.pc-build details { padding-top: 12px; border-top: 1px solid var(--ink); }
+.pc-build summary { cursor: pointer; font-weight: 600; }
+.pc-build details p { margin: 8px 0; font-size: 15px; }
+
+.pc-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 12px; }
+.pc-heading h2 { margin: 0; }
+.pc-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.pc-tools select { width: 165px; }
+.pc-site .geo-map, .pc-site .map-loading { height: clamp(380px, 100vh - 440px, 620px); border-color: var(--ink); }
+.pc-key { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; font-size: 14px; }
+.pc-key i { width: 18px; height: 14px; background: #ffcd00; border: 1.5px solid var(--ink); }
+.pc-site .table-wrap { max-height: 262px; }
+tbody tr.selected { background: var(--tint); }
+
+.pc-saved { margin-top: 40px; padding-top: 18px; border-top: 2px solid var(--ink); }
+.pc-warning { color: var(--over); font-size: 14px; }
+.pc-actions { display: flex; align-items: center; gap: 8px; }
+.pc-actions a { margin-right: 6px; font-weight: 500; }
+.badge.error { color: var(--over); }
+.pc-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; margin-top: 28px; }
+.pc-compare .bar-row { font-size: 16px; }
+.pc-compare .bar-track { height: 30px; }
+.pc-compare .bar-track > div { border: 1px solid var(--ink); }
+
+@media (max-width: 1000px) {
+  .pc-layout { grid-template-columns: 1fr; }
+  .pc-massing { max-width: 460px; margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .pc-tools { width: 100%; }
+  .pc-tools > * { flex: 1 1 130px; }
+  .pc-compare { grid-template-columns: 1fr; }
+  .pc-saved table { min-width: 860px; }
+  .pc-site table { min-width: 480px; }
+}

@@ -23,14 +23,15 @@ export function graphicOptions(feature, index, selectedId) {
   if (!shape) return null;
   const id = feature.id ?? properties.id;
   const selected = id != null && selectedId != null && String(id) === String(selectedId);
-  const color = properties.color || '#24766b';
+  const color = properties.color || '#16181b';
   const attributes = { ...properties, _id: id, _featureIndex: index };
   const base = { spatialReference: { wkid: 4326 } };
   let geometry;
   let symbol;
   if (shape.type === 'Point') {
     geometry = { type: 'point', longitude: shape.coordinates[0], latitude: shape.coordinates[1], ...base };
-    symbol = { type: 'simple-marker', style: 'circle', size: selected ? 16 : 10, color, outline: { color: selected ? '#ffca61' : 'white', width: selected ? 3 : 1.5 } };
+    const size = properties.size || 10;
+    symbol = { type: 'simple-marker', style: 'circle', size: selected ? size + 6 : size, color, outline: { color: selected ? '#16181b' : 'white', width: selected ? 3 : 1.5 } };
   }
   if (shape.type === 'MultiPoint') {
     geometry = { type: 'multipoint', points: shape.coordinates, ...base };
@@ -46,7 +47,16 @@ export function graphicOptions(feature, index, selectedId) {
   }
   if (shape.type === 'Polygon' || shape.type === 'MultiPolygon') {
     geometry = { type: 'polygon', rings: arcgisPolygonRings(shape), ...base };
-    symbol = { type: 'simple-fill', color: selected ? [225, 170, 63, .32] : [40, 120, 106, .17], outline: { color: selected ? '#bc8419' : color, width: selected ? 3 : 1.5 } };
+    symbol = { type: 'simple-fill', color: selected ? [22, 24, 27, .28] : properties.fill || [22, 24, 27, .12], outline: { color: selected ? '#16181b' : color, width: selected ? 3 : 1.5 } };
   }
   return geometry ? { geometry, symbol, attributes } : null;
+}
+
+// A short text drawn on a point's marker, such as a vehicle number. It carries the marker's
+// attributes, so clicking the text selects the same feature.
+export function badgeOptions(feature, index) {
+  const { badge, badgeColor = 'white' } = feature?.properties || {};
+  if (!badge || feature.geometry?.type !== 'Point') return null;
+  const marker = graphicOptions(feature, index);
+  return { ...marker, symbol: { type: 'text', text: String(badge), color: badgeColor, verticalAlignment: 'middle', horizontalAlignment: 'center', font: { size: 9, weight: 'bold', family: 'Arial Unicode MS' } } };
 }

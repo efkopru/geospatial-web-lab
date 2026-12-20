@@ -131,9 +131,10 @@ it('loads parcels once and keeps parcel map features unchanged while a scenario 
   expect(shared.api.mock.calls.filter(([path]) => path === '/api/parcels')).toHaveLength(1);
   expect(shared.api.mock.calls.filter(([path]) => path === '/api/scenarios')).toHaveLength(3);
   const before = shared.maps.at(-1);
+  const unselectedFill = before[0].properties.fill;
   fireEvent.change(screen.getByLabelText('Scenario name'), { target: { value: 'Courtyard B' } });
   expect(shared.maps.at(-1)).toBe(before);
   fireEvent.click(screen.getByRole('checkbox', { name: 'Select Block A' }));
   expect(shared.maps.at(-1)).not.toBe(before);
-  expect(shared.maps.at(-1)[0].properties.color).toBe('#cc8529');
+  expect(shared.maps.at(-1)[0].properties.fill).not.toEqual(unselectedFill);
 });

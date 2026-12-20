@@ -8,7 +8,7 @@ Follow the [suite setup instructions](../README.md). From `standalone`, `npm run
 
 - Explore poles, towers and cabinets in a 3D scene. Select an asset through the scene or register, focus on the selected asset, and return to the full corridor.
 - Toggle labels and choose actual height, 3 times or 5 times visual exaggeration. Exaggeration changes only the scene; recorded heights and elevations remain unchanged.
-- Filter the register to assets with open observations. Counts and scene status update when observations are created, resolved or reopened. Open observations appear amber; open critical observations appear red.
+- Filter the register to assets with open observations. Counts and scene status update when observations are created, resolved or reopened. Open observations appear orange; open critical observations appear dark red.
 - Inspect structure height, synthetic base elevation and top elevation as distinct values.
 - Add observations with severity, notes, author and observation time. Notes must contain 10 to 2,000 characters; invalid dates and times more than five minutes in the future are rejected.
 - Use a staff demo role to resolve or reopen observations with explanatory notes. Every change appends an actor, action and timestamp to the local history.

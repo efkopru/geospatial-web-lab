@@ -6,7 +6,7 @@ async function login(page, email) {
   await page.goto('http://127.0.0.1:5175');
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByRole('button', { name: 'Open workspace' }).click();
-  await expect(page.getByRole('heading', { name: 'Inspect in context.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Foothills corridor' })).toBeVisible();
 }
 
 test('Cesium corridor, shared observations, private profile job and export', async ({ browser }) => {

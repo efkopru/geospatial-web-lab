@@ -8,7 +8,7 @@ const shared = vi.hoisted(() => ({ api: vi.fn(), session: null }));
 vi.mock('@geo/shared', () => ({
   api: shared.api, useSession: () => shared.session,
   useLive: () => false, usePolling: () => {},
-  AppShell: ({ children, actions }) => <main>{actions}{children}</main>,
+  AppShell: ({ children, actions, nav }) => <main>{actions}{nav}{children}</main>,
   Login: () => <div>Login</div>, Stat: () => null, BarChart: () => null, GeoMap: () => null
 }));
 const deferred = () => { let resolve; const promise = new Promise(done => { resolve = done; }); return { promise, resolve }; };

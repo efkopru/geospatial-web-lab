@@ -10,7 +10,7 @@ vi.mock('@geo/shared', () => ({
   useSession: () => ({ user: { id: 1, name: 'Staff', role: shared.role }, loading: false, logout: vi.fn() }),
   useLive: (_channel, callback) => { shared.live = callback; return true; },
   usePolling: () => {},
-  AppShell: ({ children, actions }) => <main>{actions}{children}</main>,
+  AppShell: ({ children, actions, nav }) => <main>{actions}{nav}{children}</main>,
   Login: () => <div>Login</div>,
   Stat: ({ label, value }) => <div>{label}: {value}</div>,
   BarChart: () => <div>Chart</div>,

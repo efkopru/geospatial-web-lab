@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { api, useSession, Login, AppShell, GeoMap, Stat, BarChart, useLive, usePolling } from '@geo/shared';
+import { api, useSession, Login, AppShell, GeoMap, Stat, useLive, usePolling } from '@geo/shared';
+import './quality.css';
 
 const statusLabel = { queued: 'In queue', validating: 'Validating', ready: 'Ready for review', approved: 'Approved', failed: 'Processing failed' };
 const displayValue = value => value == null ? '' : typeof value === 'object' ? JSON.stringify(value) : String(value);
@@ -26,6 +27,18 @@ function needsDetail(loaded, summary) {
   if (loaded?.id !== summary.id) return true;
   if (loaded.signature === detailSignature(summary)) return false;
   return !['queued', 'validating'].includes(summary.status) || Date.now() - loaded.at >= DETAIL_INTERVAL_WHILE_VALIDATING;
+}
+
+// One cell per source row, in file order, so a reviewer sees where the rejects sit before reading
+// the table. The table offers the same selection by keyboard, so this picture is hidden from
+// assistive technology.
+function RecordStrip({ records, total, selectedId, onSelect }) {
+  const numbered = total <= 60;
+  return <div className={`dq-strip ${numbered ? 'numbered' : ''}`} aria-hidden="true">
+    {records.map(record => <span key={record.id} className={`${record.accepted ? 'accepted' : 'rejected'} ${record.id === selectedId ? 'selected' : ''}`}
+      title={`Row ${record.ordinal + 1}: ${record.accepted ? 'accepted' : record.validation_errors.join('; ')}`} onClick={() => onSelect(record.id)}>{numbered ? record.ordinal + 1 : null}</span>)}
+    {Array.from({ length: Math.max(0, total - records.length) }, (_, index) => <span key={`waiting-${index}`} className="waiting" />)}
+  </div>;
 }
 
 function Workspace({ session }) {
@@ -147,17 +160,18 @@ function Workspace({ session }) {
   const complete = active && ['ready', 'approved'].includes(active.status);
   const validPercent = active?.processed_count ? Math.round(active.valid_count / active.processed_count * 100) : 0;
 
-  return <AppShell title="Data quality portal" subtitle="Validate, review, and publish trusted spatial datasets" accent="#0d9488" user={session.user} onLogout={session.logout}
+  return <AppShell title="Data quality portal" subtitle="Validate, review, and publish trusted spatial datasets" user={session.user} onLogout={session.logout}
+    figures={<><Stat label="Datasets" value={datasets.length} /><Stat label="Awaiting review" value={datasets.filter(dataset => dataset.status === 'ready').length} /><Stat label="Approved" value={datasets.filter(dataset => dataset.status === 'approved').length} /><Stat label="Rejected features" value={datasets.reduce((sum, dataset) => sum + dataset.invalid_count, 0)} /></>}
     actions={<button className="button" onClick={() => setUploadOpen(value => !value)}>{uploadOpen ? 'Close upload' : 'Upload GeoJSON'}</button>}>
-    {error && <div className="notice" role="alert">{error}</div>}
+    {error && <div className="notice error" role="alert">{error}</div>}
     {notice && <div className="notice" role="status">{notice}</div>}
 
-    {uploadOpen && <form className="panel" onSubmit={upload}>
+    {uploadOpen && <form className="dq-upload" onSubmit={upload}>
       <h2>New dataset</h2>
       <p>Use WGS84 longitude / latitude coordinates. Point, line, and polygon geometries are supported, including their multi variants. Maximum 2,000 features and 5 MB.</p>
       <div onDragOver={event => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)}
         onDrop={event => { event.preventDefault(); setDragging(false); readFile(event.dataTransfer.files[0]); }}
-        style={{ padding: 24, border: `2px dashed ${dragging ? '#0d9488' : '#b8ccc8'}`, borderRadius: 12, background: dragging ? '#f0fdfa' : '#f8fbfa', marginBottom: 16 }}>
+        className={`dq-drop ${dragging ? 'dragging' : ''}`}>
         <label className="field">Drop a GeoJSON file here or choose a file<input type="file" accept=".json,.geojson,application/json,application/geo+json" onChange={event => readFile(event.target.files[0])} /></label>
         {fileName && <p><strong>{fileName}</strong> ready to upload</p>}
       </div>
@@ -169,62 +183,56 @@ function Workspace({ session }) {
       <p><small>Sample files are in this project's samples folder. Validation never repairs geometry automatically.</small></p>
     </form>}
 
-    <div className="stat-grid">
-      <Stat label="Datasets" value={datasets.length} hint="Your accessible uploads" />
-      <Stat label="Awaiting review" value={datasets.filter(dataset => dataset.status === 'ready').length} hint="Validation completed" />
-      <Stat label="Approved" value={datasets.filter(dataset => dataset.status === 'approved').length} hint="Immutable export versions" />
-      <Stat label="Rejected features" value={datasets.reduce((sum, dataset) => sum + dataset.invalid_count, 0)} hint="Visible in record review" />
-    </div>
-
-    <div className="sidebar-layout">
-      <aside className="panel">
+    <div className="dq-layout">
+      <aside className="dq-library">
         <h2>Dataset library</h2>
         {datasets.length === 0 && <p className="empty">Upload a GeoJSON file to begin.</p>}
-        {datasets.map(dataset => <button key={dataset.id} className="secondary" aria-pressed={selectedId === dataset.id} onClick={() => selectDataset(dataset.id)}
-          style={{ display: 'block', width: '100%', textAlign: 'left', padding: 14, marginBottom: 10, borderColor: selectedId === dataset.id ? '#0d9488' : undefined, background: selectedId === dataset.id ? '#f0fdfa' : undefined }}>
-          <strong>{dataset.name}</strong><br /><span className="badge">{statusLabel[dataset.status]}</span><br />
-          <small>{dataset.total_count} features · {dataset.owner}</small>
+        {datasets.map(dataset => <button key={dataset.id} className="dq-dataset" aria-pressed={selectedId === dataset.id} onClick={() => selectDataset(dataset.id)}>
+          <strong>{dataset.name}</strong> <span className={`badge ${dataset.status}`}>{statusLabel[dataset.status]}</span>
+          <small>{dataset.total_count} features, {dataset.invalid_count} rejected. {dataset.owner}</small>
         </button>)}
       </aside>
 
-      <section style={{ minWidth: 0 }}>
+      <section className="dq-sheet">
         {!active && <div className="panel empty">{selectedId ? 'Loading dataset...' : 'Choose or upload a dataset to review.'}</div>}
         {active && <>
-          <div className="panel">
-            <div className="toolbar"><div><h2>{active.name}</h2><span className="badge">{statusLabel[active.status]}</span></div>
-              {active.status === 'approved' && <a className="button" style={{ display: 'inline-flex', alignItems: 'center', padding: '11px 16px', borderRadius: 6, background: '#0d9488', color: '#fff', textDecoration: 'none', fontWeight: 600 }} href={`/api/datasets/${active.id}/export`} download>Download approved GeoJSON</a>}
+          <div className="dq-head">
+            <div className="dq-title"><div><h2>{active.name}</h2><span className={`badge ${active.status}`}>{statusLabel[active.status]}</span></div>
+              {active.status === 'approved' && <a className="button" href={`/api/datasets/${active.id}/export`} download>Download approved GeoJSON</a>}
               {(active.status === 'failed' || active.abandoned) && <button className="button" disabled={busy} onClick={() => run(() => api(`/datasets/${active.id}/retry`, { method: 'POST' }))}>{active.abandoned ? 'Resume validation' : 'Retry validation'}</button>}
             </div>
-            <p>Required attributes: <strong>{active.required_attributes.length ? active.required_attributes.join(', ') : 'none'}</strong></p>
-            {['queued', 'validating'].includes(active.status) && <div role="status"><p>{active.processed_count} of {active.total_count} features processed. {active.abandoned ? 'Validation stopped before it finished. Resume it to continue; checked records are kept.' : 'Updates arrive automatically.'}</p><progress style={{ width: '100%' }} value={active.processed_count} max={active.total_count} /></div>}
+            {['queued', 'validating'].includes(active.status) && <div role="status"><p>{active.processed_count} of {active.total_count} features processed. {active.abandoned ? 'Validation stopped before it finished. Resume it to continue; checked records are kept.' : 'Updates arrive automatically.'}</p><progress value={active.processed_count} max={active.total_count} /></div>}
             {active.failure_message && <div className="notice">{active.failure_message}</div>}
-            <div className="grid-two">
-              <BarChart items={[{ label: 'Accepted', value: active.valid_count }, { label: 'Rejected', value: active.invalid_count }]} color="#0d9488" />
-              <div><strong style={{ fontSize: 38, color: '#0f766e' }}>{validPercent}%</strong><p>of processed features passed both attribute and geometry checks.</p><small>{active.processed_count} / {active.total_count} reviewed</small></div>
-            </div>
-            {complete && active.status !== 'approved' && <div style={{ borderTop: '1px solid #e2e8f0', marginTop: 16, paddingTop: 16 }}>
+            <RecordStrip records={active.records} total={active.total_count} selectedId={recordId} onSelect={setRecordId} />
+            <p className="dq-result"><strong>{active.valid_count} accepted</strong>, <strong className="dq-rejects">{active.invalid_count} rejected</strong>. {validPercent}% of {active.processed_count} processed features passed both the attribute and geometry checks. Required attributes: <code>{active.required_attributes.length ? active.required_attributes.join(', ') : 'none'}</code></p>
+          </div>
+
+          <div className="dq-review">
+          <div className="dq-map"><h3>Accepted feature preview</h3><p className="muted">Only features that pass every validation check appear on the map.</p>
+            {active.valid_count > 0 ? <GeoMap key={`${active.id}-${complete ? 'complete' : 'processing'}`} features={preview} selectedId={recordId} onSelect={feature => setRecordId(typeof feature === 'object' ? feature.id : feature)} {...previewViewport(preview)} /> : <div className="empty">No accepted geometry to preview yet.</div>}
+          </div>
+          <div className="dq-signoff"><h3>Approval</h3>
+            {!complete && <p className="muted">Available once every feature has been checked.</p>}
+            {complete && active.status !== 'approved' && <div>
               {session.user.role === 'staff' ? <>
                 <p>Approval creates an immutable version containing <strong>{active.valid_count} valid features</strong>. Rejected features remain visible in this review.</p>
-                {active.invalid_count > 0 && <label style={{ display: 'block', marginBottom: 14 }}><input type="checkbox" checked={acknowledge} onChange={event => setAcknowledge(event.target.checked)} /> I acknowledge that {active.invalid_count} rejected features will be excluded from the approved export.</label>}
+                {active.invalid_count > 0 && <label className="dq-acknowledge"><input type="checkbox" checked={acknowledge} onChange={event => setAcknowledge(event.target.checked)} /><span>I acknowledge that {active.invalid_count} rejected features will be excluded from the approved export.</span></label>}
                 <button className="button" disabled={busy || active.valid_count === 0 || (active.invalid_count > 0 && !acknowledge)} onClick={approve}>Approve valid features</button>
               </> : <p className="notice">A staff user can approve the validated features. You can inspect errors and upload a corrected dataset.</p>}
             </div>}
-            {active.version && <p><small>Version 1 · {active.version.feature_count} features · SHA-256 <code style={{ overflowWrap: 'anywhere' }}>{active.version.digest}</code></small></p>}
+            {active.version && <dl className="dq-version"><div><dt>Version</dt><dd>1</dd></div><div><dt>Features</dt><dd>{active.version.feature_count}</dd></div><div><dt>SHA-256</dt><dd><code>{active.version.digest}</code></dd></div></dl>}
+          </div>
           </div>
 
-          <div className="panel"><h2>Accepted feature preview</h2><p>Only features that pass every validation check appear on the map.</p>
-            {active.valid_count > 0 ? <GeoMap key={`${active.id}-${complete ? 'complete' : 'processing'}`} features={preview} selectedId={recordId} onSelect={feature => setRecordId(typeof feature === 'object' ? feature.id : feature)} {...previewViewport(preview)} /> : <div className="empty">No accepted geometry to preview yet.</div>}
-          </div>
-
-          <div className="panel">
-            <div className="toolbar"><h2>Record review</h2><label className="field">Show<select value={filter} onChange={event => setFilter(event.target.value)}><option value="all">All records</option><option value="invalid">Rejected records</option><option value="valid">Accepted records</option></select></label></div>
-            <div className="table-wrap" style={{ maxHeight: 390, overflow: 'auto' }}><table><thead><tr><th>Row</th><th>Asset</th><th>Geometry</th><th>Result</th><th>Validation findings</th></tr></thead><tbody>
-              {records.map(record => <tr key={record.id} style={{ background: recordId === record.id ? '#f0fdfa' : undefined }}><td><button className="secondary" onClick={() => setRecordId(record.id)} aria-label={`Inspect record ${record.ordinal + 1}`}>{record.ordinal + 1}</button></td>
-                <td>{displayValue(record.feature?.properties?.asset_id) || '(missing)'}<br /><small>{displayValue(record.feature?.properties?.name)}</small></td><td>{displayValue(record.feature?.geometry?.type) || 'Missing'}</td><td><span className="badge">{record.accepted ? 'Accepted' : 'Rejected'}</span></td>
+          <div className="dq-records">
+            <div className="dq-title"><h3>Record review</h3><label className="dq-show">Show<select value={filter} onChange={event => setFilter(event.target.value)}><option value="all">All records</option><option value="invalid">Rejected records</option><option value="valid">Accepted records</option></select></label></div>
+            <div className="table-wrap"><table><thead><tr><th>Row</th><th>Asset</th><th>Geometry</th><th>Result</th><th>Validation findings</th></tr></thead><tbody>
+              {records.map(record => <tr key={record.id} className={`${record.accepted ? '' : 'rejected'} ${recordId === record.id ? 'selected' : ''}`}><td><button className="text-button" onClick={() => setRecordId(record.id)} aria-label={`Inspect record ${record.ordinal + 1}`}>{record.ordinal + 1}</button></td>
+                <td>{displayValue(record.feature?.properties?.asset_id) || '(missing)'}<br /><small>{displayValue(record.feature?.properties?.name)}</small></td><td>{displayValue(record.feature?.geometry?.type) || 'Missing'}</td><td><span className={`badge ${record.accepted ? '' : 'failed'}`}>{record.accepted ? 'Accepted' : 'Rejected'}</span></td>
                 <td>{record.validation_errors.length ? record.validation_errors.join('; ') : 'All checks passed'}</td></tr>)}
             </tbody></table></div>
             {!records.length && <p className="empty">No records match this filter.</p>}
-            {selectedRecord && <details open><summary>Source GeoJSON, record {selectedRecord.ordinal + 1}</summary><pre style={{ maxHeight: 280, overflow: 'auto', padding: 16, background: '#f5f8fa', borderRadius: 8 }}>{JSON.stringify(selectedRecord.feature, null, 2)}</pre></details>}
+            {selectedRecord && <details open><summary>Source GeoJSON, record {selectedRecord.ordinal + 1}</summary><pre>{JSON.stringify(selectedRecord.feature, null, 2)}</pre></details>}
           </div>
         </>}
       </section>

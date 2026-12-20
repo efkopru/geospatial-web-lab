@@ -23,8 +23,11 @@ const backendCopies = [
 const editionCopies = [
   ['shared/geometry.js', 'standalone/shared/geometry.js'],
   ['shared/map.jsx', 'standalone/shared/map.jsx'],
+  ['shared/style.css', 'standalone/shared/style.css'],
   ['01-service-requests/frontend/src/service.css', 'standalone/01-service-requests/src/service.css'],
+  ['02-data-quality-portal/frontend/src/quality.css', 'standalone/02-data-quality-portal/src/quality.css'],
   ['03-fleet-monitor/frontend/src/fleet.css', 'standalone/03-fleet-monitor/src/fleet.css'],
+  ['04-parcel-scenarios/frontend/src/parcels.css', 'standalone/04-parcel-scenarios/src/parcels.css'],
   ['05-infrastructure-inspections/frontend/src/CorridorViewer.jsx', 'standalone/05-infrastructure-inspections/src/CorridorViewer.jsx'],
   ['05-infrastructure-inspections/frontend/src/inspections.css', 'standalone/05-infrastructure-inspections/src/inspections.css']
 ];

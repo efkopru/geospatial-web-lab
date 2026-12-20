@@ -1,12 +1,12 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { arcgisPolygonRings, graphicOptions } from '../shared/geometry.js';
+import { arcgisPolygonRings, badgeOptions, graphicOptions } from '../shared/geometry.js';
 import GeoMap from '../shared/map.jsx';
 
-const mocked = vi.hoisted(() => ({ views: [], layers: [] }));
+const mocked = vi.hoisted(() => ({ views: [], layers: [], tiles: [] }));
 vi.mock('@arcgis/core/Map', () => ({ default: class {} }));
-vi.mock('@arcgis/core/layers/TileLayer', () => ({ default: class {} }));
+vi.mock('@arcgis/core/layers/TileLayer', () => ({ default: class { constructor({ url }) { mocked.tiles.push(url); } } }));
 vi.mock('@arcgis/core/config', () => ({ default: {} }));
 vi.mock('@arcgis/core/Graphic', () => ({ default: class { constructor(options) { Object.assign(this, options); } } }));
 vi.mock('@arcgis/core/layers/GraphicsLayer', () => ({ default: class {
@@ -24,7 +24,7 @@ const square = [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]];
 const hole = [[1, 1], [1, 2], [2, 2], [2, 1], [1, 1]];
 const signedArea = (ring) => ring.reduce((area, point, index) => { const next = ring[(index + 1) % ring.length]; return area + point[0] * next[1] - next[0] * point[1]; }, 0);
 const point = (x) => ({ type: 'Feature', properties: null, geometry: { type: 'Point', coordinates: [x, 0] } });
-beforeEach(() => { mocked.views.length = 0; mocked.layers.length = 0; });
+beforeEach(() => { mocked.views.length = 0; mocked.layers.length = 0; mocked.tiles.length = 0; });
 afterEach(cleanup);
 
 describe('GeoJSON to ArcGIS geometry', () => {
@@ -49,6 +49,37 @@ describe('GeoJSON to ArcGIS geometry', () => {
     expect(graphicOptions(point(2), 1).attributes._featureIndex).toBe(1);
     expect(graphicOptions({ ...point(0), id: 0 }, 2, '0').symbol.size).toBe(16);
     expect(graphicOptions({ ...point(0), id: 'undefined' }, 3).symbol.size).toBe(10);
+  });
+});
+
+describe('marker badges and basemaps', () => {
+  const vehicle = { ...point(3), id: 'vehicle-3', properties: { badge: '03', badgeColor: '#111111', size: 17 } };
+
+  it('draws a badge on the marker it belongs to, and only where one is given', () => {
+    const badge = badgeOptions(vehicle, 4);
+    expect(badge.symbol).toMatchObject({ type: 'text', text: '03', color: '#111111' });
+    expect(badge.geometry).toEqual(graphicOptions(vehicle, 4).geometry);
+    expect(badge.attributes._featureIndex).toBe(4);
+    expect(badgeOptions(point(1), 0)).toBeNull();
+  });
+
+  it('selects the vehicle when its badge is clicked', async () => {
+    const select = vi.fn();
+    render(<GeoMap features={[point(1), vehicle]} onSelect={select} />);
+    const badge = mocked.layers[0].graphics.find((graphic) => graphic.symbol.type === 'text');
+    mocked.views[0].hitTest.mockResolvedValue({ results: [{ graphic: badge }] });
+    await act(async () => { await mocked.views[0].clicked({}); });
+    expect(select).toHaveBeenCalledExactlyOnceWith(vehicle);
+  });
+
+  it('credits the basemap it draws', () => {
+    const { rerender } = render(<GeoMap key="topographic" />);
+    expect(mocked.tiles).toEqual([expect.stringContaining('/World_Topo_Map/MapServer')]);
+    expect(screen.getByRole('link')).toHaveAttribute('href', mocked.tiles[0]);
+    mocked.tiles.length = 0;
+    rerender(<GeoMap key="gray" basemap="gray" />);
+    expect(mocked.tiles).toEqual([expect.stringContaining('/World_Light_Gray_Base/'), expect.stringContaining('/World_Light_Gray_Reference/')]);
+    expect(screen.getByRole('link')).toHaveAttribute('href', mocked.tiles[0]);
   });
 });
 
