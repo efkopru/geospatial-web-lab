@@ -1,7 +1,8 @@
-import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { api, useSession, Login, AppShell, Stat, useLive, usePolling } from '@geo/shared';
+import { lazyMap } from '@geo/shared/map-files.jsx';
 // Cesium is several megabytes, so the 3D scene loads after the rest of the workspace.
-const CorridorViewer = lazy(() => import('./CorridorViewer.jsx'));
+const CorridorViewer = lazyMap(() => import('./CorridorViewer.jsx'), 'corridor-viewer-shell corridor-loading');
 import './inspections.css';
 
 function ProfileChart({ samples, summary }) {

@@ -1,5 +1,6 @@
-import React, {useState,useEffect,useRef,lazy,Suspense} from 'react';
+import React, {useState,useEffect,useRef,Suspense} from 'react';
 import {createConsumer} from '@rails/actioncable';
+import {lazyMap} from './map-files.jsx';
 export {useState,useEffect};
 let csrf, sessionUserId, sessionRead, authEpoch=0, sessionRevision=0, sessionRequest=0;
 const sessionEvent='geo:session';
@@ -114,7 +115,7 @@ export function BarChart({items=[],color='var(--accent)',title}){
  const max=Math.max(1,...items.map(x=>Number(x.value)||0));
  return <div className="bar-chart" role="img" aria-label={title||items.map(x=>`${x.label}: ${x.value}`).join(', ')}>{items.map((x,i)=><div className="bar-row" key={`${x.label}-${i}`}><span>{x.label}</span><div className="bar-track"><div style={{width:`${Math.max(0,Number(x.value))/max*100}%`,background:color}}/></div><strong>{x.value}</strong></div>)}</div>;
 }
-const MapImpl=lazy(()=>import('./map.jsx'));
+const MapImpl=lazyMap(()=>import('./map.jsx'),'map-loading');
 export function GeoMap(props){return <Suspense fallback={<div className="map-loading">Loading map…</div>}><MapImpl {...props}/></Suspense>;}
 export function Loading(){return <div className="loading-screen">Opening workspace…</div>;}
 export function Notice({children,error=false}){return children?<div className={`notice ${error?'error':''}`} role={error?'alert':'status'}>{children}</div>:null;}

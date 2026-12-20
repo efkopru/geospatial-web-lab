@@ -102,11 +102,14 @@ The demo is published at [https://efkopru.github.io/geospatial-web-lab/](https:/
 - downloads a backup and checks it belongs to that app
 - changes the first record's name or title in the backup and restores it through the UI
 - reloads the page and confirms that the change and a higher stored revision were kept
-- waits up to 30 seconds for the map or scene, or its error, so the libraries, data and tiles load while it watches
-- fails on any uncaught page error other than WebGL availability
+- waits up to 45 seconds for the map or scene, or its error, to stay on screen for three seconds, so the libraries, data and tiles load while it watches and an app that lost a map file has time to reload itself
+- fails if the app still reports missing map files after that
+- fails on any other uncaught page error, except WebGL availability and a lost map file that a later page load recovered from
 - fails on anything the Content-Security-Policy blocked, except ArcGIS's test of whether eval is allowed
 
-It also reports how many map or scene canvases each app drew and how many policy reports it excused. ArcGIS map rendering depends on network access to Esri services, so rendering is reported, not enforced. The browser check uses a fresh browser profile and never changes the published files.
+It also reports how many map or scene canvases each app drew and how many policy reports it excused. ArcGIS map rendering depends on network access to Esri services, so rendering is reported, not enforced. When a page loses a map file, or an app fails the check on an uncaught error, the log lists up to 12 failed requests with their HTTP status, the response headers that identify the server and its cache, or the network error. The browser check uses a fresh browser profile and never changes the published files.
+
+The map libraries load in hundreds of small files. If one fails, the rest of the app keeps working and the map frame shows a message with a **Reload page** button. Chromium does not request a failed file again within the same page, so a page that has not been clicked or typed in also reloads itself, at most twice in ten minutes and only if the site answers. `shared/map-files.jsx` holds this logic, and the full-stack apps use the same file.
 
 Built app pages carry a Content-Security-Policy as their first `<meta>` element, because GitHub Pages cannot send response headers. It is the policy nginx sends for the full-stack apps (`scripts/content-security-policy.mjs` explains each source), except that a `<meta>` policy cannot forbid framing, so other sites can still frame the published pages. Development servers send no policy, and the gallery page, which holds no data, has none.
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { arcgisPolygonRings, badgeOptions, graphicOptions } from '../shared/geometry.js';
 import GeoMap from '../shared/map.jsx';
 
@@ -17,7 +17,7 @@ vi.mock('@arcgis/core/layers/GraphicsLayer', () => ({ default: class {
 vi.mock('@arcgis/core/views/MapView', () => ({ default: class {
   constructor(options) { Object.assign(this, options); this.hitTest = vi.fn(); this.destroy = vi.fn(); mocked.views.push(this); }
   when(callback) { return new Promise((resolve, reject) => { this.ready = () => { callback(); resolve(); }; this.fail = reject; }); }
-  on(_name, callback) { this.clicked = callback; return { remove: vi.fn() }; }
+  on(name, callback) { if (name === 'click') this.clicked = callback; else this.layerFailed = callback; return { remove: vi.fn() }; }
 } }));
 
 const square = [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]];
@@ -122,5 +122,30 @@ describe('map lifecycle and selection', () => {
     component.rerender(<GeoMap features={[]} center={[-105, 40]} zoom={13} />);
     expect(view.center).toEqual([-105, 40]);
     expect(view.zoom).toBe(13);
+  });
+});
+
+// The lost-file state lasts as long as the page, so these stay at the end of the file.
+describe('map errors', () => {
+  it('names an error that a reload would not fix', async () => {
+    render(<GeoMap />);
+    await act(async () => { mocked.views[0].fail(new Error('WebGL2 is not supported')); });
+    expect(screen.getByRole('alert')).toHaveTextContent('Map could not load: WebGL2 is not supported');
+  });
+
+  it('offers a reload when the code that draws a layer is missing, but not for other layer errors', async () => {
+    fireEvent.keyDown(document.body);
+    render(<GeoMap />);
+    act(() => { mocked.views[0].layerFailed({ error: new Error('Service unavailable') }); });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    act(() => { mocked.views[0].layerFailed({ error: new TypeError('Failed to fetch dynamically imported module: http://localhost/TileLayerView2D.js') }); });
+    expect(screen.getByRole('alert')).toHaveTextContent('Some map files did not load');
+  });
+
+  it('shows one message when the map itself loses a file', async () => {
+    render(<GeoMap />);
+    await act(async () => { mocked.views[0].fail(new TypeError('Failed to fetch dynamically imported module: http://localhost/mapViewDeps.js')); });
+    expect(screen.getAllByRole('alert')).toHaveLength(1);
+    expect(screen.getByRole('alert')).not.toHaveTextContent('Map could not load');
   });
 });

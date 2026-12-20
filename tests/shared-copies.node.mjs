@@ -23,6 +23,7 @@ const backendCopies = [
 const editionCopies = [
   ['shared/geometry.js', 'standalone/shared/geometry.js'],
   ['shared/map.jsx', 'standalone/shared/map.jsx'],
+  ['shared/map-files.jsx', 'standalone/shared/map-files.jsx'],
   ['shared/style.css', 'standalone/shared/style.css'],
   ['01-service-requests/frontend/src/service.css', 'standalone/01-service-requests/src/service.css'],
   ['02-data-quality-portal/frontend/src/quality.css', 'standalone/02-data-quality-portal/src/quality.css'],

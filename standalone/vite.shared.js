@@ -51,7 +51,7 @@ export function standaloneConfig(root,{cesium=false,port=5271}={}){
  // the others' optimized dependencies and leave pages blank.
  const cacheDir=resolve(shared,'../node_modules/.vite',basename(resolve(root)));
  return defineConfig({root,cacheDir,base:'./',logLevel:'warn',plugins:[react(),noticesPlugin(),contentSecurityPolicy(),...(cesium?[cesiumAssets(),knockoutWithoutEval()]:[])],
-  resolve:{alias:[{find:'@geo/shared/style.css',replacement:join(shared,'style.css')},{find:/^@geo\/shared$/,replacement:join(shared,'index.jsx')}],dedupe:['react','react-dom']},
+  resolve:{alias:[{find:'@geo/shared/style.css',replacement:join(shared,'style.css')},{find:'@geo/shared/map-files.jsx',replacement:join(shared,'map-files.jsx')},{find:/^@geo\/shared$/,replacement:join(shared,'index.jsx')}],dedupe:['react','react-dom']},
   ...(cesium?{define:{CESIUM_BASE_URL:JSON.stringify('./cesium/')}}:{}),
   server:{host:'127.0.0.1',port,strictPort:true,fs:{allow:[resolve(shared,'..')]}},
   preview:{host:'127.0.0.1',port,strictPort:true},build:{chunkSizeWarningLimit:5000}

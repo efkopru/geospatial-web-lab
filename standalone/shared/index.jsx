@@ -1,5 +1,6 @@
-import React,{useState,useEffect,useRef,lazy,Suspense} from 'react';
+import React,{useState,useEffect,useRef,Suspense} from 'react';
 import {getRuntime,download} from './runtime.js';
+import {lazyMap} from './map-files.jsx';
 import './demo.css';
 export {useState,useEffect};
 export const api=(path,options)=>getRuntime().request(path,options);
@@ -56,7 +57,7 @@ export function BarChart({items=[],color='var(--accent)',title}){
 // Backups are compact JSON; the limit also admits indented backups exported by earlier
 // versions of this shell at the largest stored state the apps allow.
 const MAX_BACKUP_BYTES=120*1024*1024;
-const MapImpl=lazy(()=>import('./map.jsx'));
+const MapImpl=lazyMap(()=>import('./map.jsx'),'map-loading');
 export function GeoMap(props){return <Suspense fallback={<div className="map-loading">Loading map...</div>}><MapImpl {...props}/></Suspense>;}
 export function Loading(){return <div className="loading-screen">Opening standalone workspace...</div>;}
 export function Notice({children,error=false}){return children?<div className={`notice ${error?'error':''}`} role={error?'alert':'status'}>{children}</div>:null;}
