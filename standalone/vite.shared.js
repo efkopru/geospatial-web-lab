@@ -2,7 +2,7 @@ import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
-import {dirname,join,resolve,sep,extname} from 'node:path';
+import {basename,dirname,join,resolve,sep,extname} from 'node:path';
 import {cpSync,createReadStream,statSync,mkdirSync} from 'node:fs';
 import {noticesPlugin} from './scripts/notices.mjs';
 import {CONTENT_SECURITY_POLICY} from './scripts/content-security-policy.mjs';
@@ -47,7 +47,10 @@ function cesiumAssets(){
 }
 
 export function standaloneConfig(root,{cesium=false,port=5271}={}){
- return defineConfig({root,base:'./',logLevel:'warn',plugins:[react(),noticesPlugin(),contentSecurityPolicy(),...(cesium?[cesiumAssets(),knockoutWithoutEval()]:[])],
+ // The five dev servers run at once from one node_modules; a shared cache would let each overwrite
+ // the others' optimized dependencies and leave pages blank.
+ const cacheDir=resolve(shared,'../node_modules/.vite',basename(resolve(root)));
+ return defineConfig({root,cacheDir,base:'./',logLevel:'warn',plugins:[react(),noticesPlugin(),contentSecurityPolicy(),...(cesium?[cesiumAssets(),knockoutWithoutEval()]:[])],
   resolve:{alias:[{find:'@geo/shared/style.css',replacement:join(shared,'style.css')},{find:/^@geo\/shared$/,replacement:join(shared,'index.jsx')}],dedupe:['react','react-dom']},
   ...(cesium?{define:{CESIUM_BASE_URL:JSON.stringify('./cesium/')}}:{}),
   server:{host:'127.0.0.1',port,strictPort:true,fs:{allow:[resolve(shared,'..')]}},
