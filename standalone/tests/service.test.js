@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {seed,handle,distanceMeters,csvReport,validateIssue} from '../01-service-requests/src/local-api.js';

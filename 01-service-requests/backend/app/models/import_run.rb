@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class ImportRun < ApplicationRecord
   belongs_to :requested_by, class_name: 'User'
   validates :digest, uniqueness: { scope: :requested_by_id }

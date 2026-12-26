@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 // Each application owns a separate database. No full-stack data is accessed.
 //
 // Layout (database version 2, object store "data"):

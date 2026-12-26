@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import { check, oneOf, between, latitude as validLatitude, longitude as validLongitude, uniqueIds, refersTo, counterAbove } from '../../shared/backup-check.js';
 const RADIUS_M = 6371008.8;
 const INITIAL_TIME = '2026-09-29T15:00:00.000Z';

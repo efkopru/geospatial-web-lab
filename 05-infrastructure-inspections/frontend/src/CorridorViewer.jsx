@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import React, { useEffect, useRef, useState } from 'react';
 import { Viewer, EllipsoidTerrainProvider, Cartesian3, Cartesian2, Matrix4, BoundingSphere, Color, HeadingPitchRange, ScreenSpaceEventType, ScreenSpaceEventHandler, defined, LabelStyle, VerticalOrigin, DistanceDisplayCondition, PolygonHierarchy, Math as CesiumMath } from 'cesium';
 import 'cesium/Build/Cesium/Widgets/widgets.css';
@@ -106,5 +107,5 @@ export default function CorridorViewer({ assets, selectedId, onSelect, exaggerat
     }
   }, [focusRequest]);
 
-  return <div className="corridor-viewer-shell"><div ref={container} className="corridor-viewer" aria-label="Interactive Cesium 3D infrastructure corridor" />{error && <div className="corridor-webgl-error" role="alert">{error}</div>}<div className="corridor-map-caption">Synthetic surface · Ellipsoid terrain · Height display {exaggeration}×</div></div>;
+  return <div className="corridor-viewer-shell"><div ref={container} className="corridor-viewer" aria-label="Interactive Cesium 3D infrastructure corridor" />{error && <div className="corridor-webgl-error" role="alert">{error}</div>}<div className="corridor-map-caption">Synthetic surface · Ellipsoid terrain · Height display {exaggeration}× · ©&nbsp;2026&nbsp;Esad&nbsp;Kopru</div></div>;
 }

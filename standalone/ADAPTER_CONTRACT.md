@@ -1,5 +1,7 @@
 # Standalone adapter contract
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../LICENSE).
+
 Each app owns `src/local-api.js` and its copied UI. Export `seed()` returning JSON-serializable application state and `handle(request, context)` (may be async). The runtime calls `seed()` on first use/reset and persists state in its own IndexedDB database. Do not import original application source.
 
 Request: `{path, method, body, query}`. `path` always starts `/api/`, without query; `query` is URLSearchParams; body is already an object. Context: `{state, user, users, now, fail, requireStaff}`. `state` is a mutable copy-on-write draft ([Immer](https://immerjs.github.io/immer/)): change it in place, but do not pass it or its parts to `structuredClone` (use a JSON copy for plain data), and do not keep references to it after the handler returns. `now()` returns an ISO timestamp, `fail(message, status=422)` throws, `requireStaff()` rejects reporter mutations. Users are `{id:1,name:'Alex Morgan',role:'staff',email:'staff@example.test'}`, `{id:2,name:'Jordan Lee',role:'reporter',email:'reporter@example.test'}`, `{id:3,name:'Casey Rivera',role:'staff',email:'crew@example.test'}`. Preserve API response contracts expected by the copied UI. The runtime persists only the records and fields a successful non-GET request changed, emits local update events, rolls back failed mutations, and returns detached JSON copies. GET handlers must not mutate state.

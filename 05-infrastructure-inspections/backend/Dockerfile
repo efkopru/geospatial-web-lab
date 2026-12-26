@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 # Gems with native extensions are compiled in this stage; the runtime image below receives
 # the installed gems without the compiler toolchain and development headers.
 FROM ruby:3.4-slim-trixie AS gems

@@ -1,5 +1,7 @@
 # Standalone infrastructure inspections
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../../LICENSE).
+
 This browser edition displays eight synthetic corridor assets in Cesium and stores observations, history and calculated profile snapshots through the shared IndexedDB runtime. No Rails API, spatial database or durable background worker is required.
 
 Follow the [suite setup instructions](../README.md). From `standalone`, `npm run dev:5` starts this app at [127.0.0.1:5275](http://127.0.0.1:5275/). The combined launcher also starts the comparison gallery. The original full-stack UI remains on port 5175.

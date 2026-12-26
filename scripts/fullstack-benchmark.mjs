@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 // Measures one running full-stack application through its nginx proxy: API latency, read
 // throughput under concurrency, and how long background jobs (Sidekiq + PostGIS) take to
 // finish. Run it against a seeded stack, e.g. after `scripts/container-smoke.sh <project> --keep`.

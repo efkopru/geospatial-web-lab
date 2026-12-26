@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class ExportRun < ApplicationRecord
   belongs_to :requested_by, class_name: 'User'
   validates :status, inclusion: { in: %w[pending processing completed failed] }

@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class ReplayControlJob < ApplicationJob
   queue_as :default
   self.enqueue_after_transaction_commit = false

@@ -1,5 +1,7 @@
 # Fleet Monitor: standalone browser edition
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../../LICENSE).
+
 This is a separate browser application. The original Rails application remains in `../../03-fleet-monitor/`. It uses the same ten synthetic Dallas vehicles, route coordinates, default geofences, and interface, with browser processing replacing Rails, Sidekiq, PostGIS, and Action Cable.
 
 ## Start and use

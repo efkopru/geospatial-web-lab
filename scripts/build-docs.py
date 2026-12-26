@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 """Build matching PDF editions of the four project Markdown documents.
 
 Run from any directory: python scripts/build-docs.py
@@ -27,6 +28,8 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 # Printed in every page footer, so a reader can tell how current a PDF is.
 BUILT = date.today().isoformat()
+# Printed there as well, so that a single copied page still says whose work it is.
+CREDIT = "© 2026 Esad Kopru. All rights reserved. efkopru.github.io/geospatial-web-lab"
 OUTPUT = ROOT / "output" / "pdf"
 DOCS = {
     "README.md": ("Project overview", "Summary and quick start"),
@@ -247,7 +250,7 @@ class Document(BaseDocTemplate):
     def __init__(self, path, label, source_name):
         super().__init__(str(path), pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN,
                          topMargin=53, bottomMargin=48, title=f"Geospatial Web Lab | {label}",
-                         author="Geospatial Web Lab", subject=label,
+                         author="Esad Kopru", subject=f"{label}. {CREDIT}",
                          pageCompression=1)
         self.label = label
         self.source_name = source_name
@@ -268,7 +271,7 @@ class Document(BaseDocTemplate):
         canvas.setLineWidth(0.5)
         canvas.line(MARGIN, 35, PAGE_W - MARGIN, 35)
         canvas.setFont(BODY, 7.5)
-        canvas.drawString(MARGIN, 23, f"Source: {self.source_name} | Built {BUILT}")
+        canvas.drawString(MARGIN, 23, f"{CREDIT} | Source: {self.source_name} | Built {BUILT}")
         canvas.drawRightString(PAGE_W - MARGIN, 23, str(doc.page))
         canvas.restoreState()
 

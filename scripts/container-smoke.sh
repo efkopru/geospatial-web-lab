@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 # Builds one application's Compose stack, starts it with generated secrets, and checks
 # migrations, the API, the frontend proxy, seeding and the Sidekiq worker inside containers.
 # Usage: scripts/container-smoke.sh 02-data-quality-portal [--keep]

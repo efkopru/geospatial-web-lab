@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 // Opens a served standalone build in Chromium and checks what verify-site.mjs cannot: each app
 // starts with browser storage, exports a backup, restores a changed backup through the UI, keeps
 // the change after a reload, loads nothing its Content-Security-Policy blocks, and hides local-only

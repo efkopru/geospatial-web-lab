@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class Inspection < ApplicationRecord
   belongs_to :infrastructure_asset
   belongs_to :author, class_name: "User"

@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import {test,expect} from '@playwright/test';
 
 for (const [port,resource] of [[5171,'issues'],[5172,'datasets'],[5173,'fleet'],[5174,'scenarios'],[5175,'assets']]) {

@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class Vehicle < ApplicationRecord
   has_many :telemetry_points, dependent: :delete_all
   has_many :geofence_memberships, dependent: :delete_all

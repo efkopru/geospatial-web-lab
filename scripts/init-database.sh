@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 set -euo pipefail
 : "${POSTGRES_USER:?}" "${POSTGRES_DB:?}" "${APP_DATABASE_PASSWORD:?}"
 # The image's POSTGRES_USER is an administrator. Rails only receives this

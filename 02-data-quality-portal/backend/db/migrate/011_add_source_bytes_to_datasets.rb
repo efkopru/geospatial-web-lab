@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class AddSourceBytesToDatasets < ActiveRecord::Migration[8.1]
   # A minimal model so the backfill does not depend on the application's Dataset class.
   class MigrationDataset < ActiveRecord::Base

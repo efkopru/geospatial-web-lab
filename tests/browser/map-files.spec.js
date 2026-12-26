@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import { test, expect } from '@playwright/test';
 
 // Chromium never requests a module again after it failed once in a page, so a map that lost a file

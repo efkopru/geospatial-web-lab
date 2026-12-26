@@ -1,5 +1,7 @@
 # Geospatial Web Lab: Project Summary
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](LICENSE).
+
 ## Purpose and scope
 
 Geospatial Web Lab is a learning project containing five working full-stack applications. It connects Ruby on Rails, JavaScript, React, PostgreSQL/PostGIS, background jobs, and interactive mapping through complete user workflows.

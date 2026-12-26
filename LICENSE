@@ -1,10 +1,20 @@
-Copyright (c) 2026 efkopru. All rights reserved.
+Copyright (c) 2026 Esad Kopru (https://www.ekopru.com/). All rights reserved.
 
 No additional license is granted for reuse, modification, redistribution, or
 commercial use of the original source code, documentation, and application
 screenshots in this repository. Obtain permission from the copyright holder
 before using that material beyond rights granted by applicable law or the
 terms of the hosting platform.
+
+Whoever quotes or uses any part of that material, with permission or as the
+law allows, credits the author with this reference:
+
+    Esad Kopru, Geospatial Web Lab, 2026,
+    https://efkopru.github.io/geospatial-web-lab/
+
+The reference stands next to what was used: under the picture, on the same
+page, in the reference list, or at the top of the code file. It says what was
+changed, if anything was. Nobody may present this work as their own.
 
 This notice does not change the licenses or terms of third-party software,
 SDKs, basemaps, imagery, or other third-party material. Their respective

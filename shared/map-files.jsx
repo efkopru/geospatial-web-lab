@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import React,{lazy,useSyncExternalStore} from 'react';
 // The map libraries load in hundreds of small files, and one failed request loses the map. Chromium
 // then refuses that file for the rest of the page's life, so importing it again cannot work: only a

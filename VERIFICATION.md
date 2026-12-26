@@ -1,5 +1,7 @@
 # Verification record
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](LICENSE).
+
 Checked locally on 2026-09-29. These results describe the implemented applications and observed runtime, not a public deployment.
 
 ## Backend tests

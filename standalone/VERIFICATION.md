@@ -1,5 +1,7 @@
 # Standalone verification record
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../LICENSE).
+
 Verified locally on September 29, 2026, using Windows, Node.js 24, and a Chromium browser. The browser checks used production builds served from the comparison gallery at `http://127.0.0.1:5270/`, including each application's subdirectory.
 
 ## Original applications preserved

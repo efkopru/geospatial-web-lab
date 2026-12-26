@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class CorridorProfile
   def self.build(assets)
     raise ArgumentError, "At least two assets are required for a corridor profile" if assets.length < 2

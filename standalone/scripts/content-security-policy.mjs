@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 // The apps' Content-Security-Policy. GitHub Pages cannot send response headers, so the build adds
 // the policy to each app page as a <meta> element (vite.shared.js). A <meta> policy cannot carry
 // frame-ancestors; otherwise it matches the policy scripts/nginx.conf sends for the full-stack

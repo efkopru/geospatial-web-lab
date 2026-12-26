@@ -1,5 +1,7 @@
 # Geospatial data-quality portal
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../LICENSE).
+
 A Rails, React, PostgreSQL/PostGIS learning application that turns GeoJSON uploads into reviewed, immutable publication snapshots. Background validation has durable progress, record-level findings, retry-safe writes, and live updates through Action Cable. All bundled data is synthetic.
 
 ## Run

@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 // Measures standalone domain work at documented limits and at larger stored datasets.
 // Runs the real adapters through the shared runtime (clone, handler, envelope, IndexedDB
 // write) on fake-indexeddb in Node. Absolute times differ in browsers; use the numbers to

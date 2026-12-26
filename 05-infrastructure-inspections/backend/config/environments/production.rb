@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 Rails.application.configure do
  config.eager_load = true
  config.enable_reloading = false

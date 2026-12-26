@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 staff = User.find_or_create_by!(email: "staff@example.test") do |user|
   user.name = "Taylor Morgan"
   user.role = "staff"

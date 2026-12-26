@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import {createDraft,finishDraft,current,isDraft,freeze} from 'immer';
 import {LocalStore} from './storage.js';
 export const USERS=Object.freeze([

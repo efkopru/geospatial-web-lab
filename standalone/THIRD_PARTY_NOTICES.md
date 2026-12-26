@@ -4,6 +4,8 @@ This standalone suite uses the software listed below. The accompanying files pre
 
 These copies form a notice collection for the five-app suite. The same collection accompanies each app's static build, so it can include notices for libraries or vendor sample assets that a particular app does not use. The collection does not assign those libraries' licenses to this application's own source code.
 
+The suite itself is not third-party material. Its code, interfaces, text and screenshots are © 2026 [Esad Kopru](https://www.ekopru.com/), [all rights reserved](https://github.com/efkopru/geospatial-web-lab/blob/main/LICENSE). The reference for any use: Esad Kopru, Geospatial Web Lab, 2026, https://efkopru.github.io/geospatial-web-lab/
+
 ## Direct runtime dependencies
 
 | Package | Installed version | Package license declaration | Preserved text |

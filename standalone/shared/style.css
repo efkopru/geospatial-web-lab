@@ -1,3 +1,4 @@
+/* Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE. */
 /* Structure shared by the five apps: layout, controls, tables and the map frame. It carries no
    identity of its own. Each app's stylesheet sets the typeface, the colours and the header through
    the variables below, so changing one app never changes another. */
@@ -127,6 +128,8 @@ tbody tr.selected { background: var(--tint); }
 .map-controls button { width: 34px; min-height: 34px; padding: 0; border: 0; border-radius: 0; background: #fff; color: var(--ink); font-size: 20px; }
 .map-controls button + button { border-top: 1px solid var(--line); }
 .map-label { position: absolute; right: 8px; bottom: 22px; padding: 2px 6px; background: #ffffffe6; font-size: 12px; pointer-events: none; }
+/* In the corner that nothing else uses, so that a picture of the map at any width names its author. */
+.map-credit { position: absolute; top: 12px; right: 12px; padding: 2px 6px; background: #ffffffe6; font-size: 12px; pointer-events: none; }
 /* ArcGIS prints "Powered by Esri" in the last 108px of this line; keep it readable. */
 .map-attribution { position: absolute; inset: auto 108px 0 0; padding: 2px 8px; background: #fff; color: #3c4147; font-size: 11px; line-height: 1.35; text-decoration: none; }
 .map-error { position: absolute; inset: 12px 12px auto 58px; padding: 10px; background: var(--bad-tint); border: 1px solid var(--bad); font-size: 14px; }

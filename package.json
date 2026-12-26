@@ -2,6 +2,7 @@
   "name": "geospatial-web-lab",
   "private": true,
   "version": "1.0.0",
+  "author": "Esad Kopru (https://www.ekopru.com/)",
   "type": "module",
   "workspaces": [
     "shared",

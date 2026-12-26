@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import {spawn as spawnProcess} from 'node:child_process';
 import {cp,lstat,mkdir,realpath,rm,writeFile} from 'node:fs/promises';
 import {join,resolve,sep} from 'node:path';

@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class InfrastructureAsset < ApplicationRecord
   has_many :inspections, dependent: :destroy
   validates :asset_code, presence: true, uniqueness: true

@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 // Checks that a served standalone build (local preview or a static host) exposes the
 // gallery, all five apps with their Content-Security-Policy, their bundled assets and the
 // preserved third-party notices.

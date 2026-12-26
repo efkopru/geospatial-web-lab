@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class ValidateDatasetJob < ApplicationJob
   queue_as :default
   retry_on ActiveRecord::ConnectionNotEstablished, wait: 5.seconds, attempts: 3

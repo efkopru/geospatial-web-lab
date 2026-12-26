@@ -1,5 +1,7 @@
 # Geospatial Web Lab
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](LICENSE).
+
 **Illustrated feature and workflow report**
 
 Documentation edition: September 29, 2026. Application baseline: `ea887e2ded95e1538239ac8abd21bac98267ba8f`.
@@ -493,7 +495,7 @@ The seeded accounts are `staff@example.test` and `reporter@example.test`, both u
 
 The chapters describe implemented user-facing controls and the API-only capabilities that affect their workflows. Screenshots illustrate representative states. Authentication, failure paths, authorization, and concurrency also rely on implementation review and recorded tests; their inclusion here does not imply that every branch was re-exercised during this documentation session.
 
-All 21 figures were captured on September 29, 2026, America/Chicago, from the running local applications. Twenty figures use a 1265 x 712 browser viewport; the sign-in capture in Figure 21 uses 1280 x 720. Figure 13 retains the chronology's filter, heading, columns, and complete displayed rows. The image files preserve the captured pixels and their proportions in the PDF.
+All 21 figures were captured on September 29, 2026, America/Chicago, from the running local applications. Twenty figures use a 1265 x 712 browser viewport; the sign-in capture in Figure 21 uses 1280 x 720. Figure 13 retains the chronology's filter, heading, columns, and complete displayed rows. The image files preserve the captured pixels and their proportions in the PDF. On December 26, 2026, a line that names the author was added below each capture; it covers nothing.
 
 The sequence involved sign-in, read-only selection and filtering, map zoom, scene focus, disclosure expansion, and opening forms. It did not submit new records, approve datasets, resolve observations, delete data, or reset replay. The fleet remained paused at frame 28. Existing browser-test records remain visible, including timestamped names and a coverage geofence. These are synthetic test artifacts, not customer records or current live fleet data.
 
@@ -510,6 +512,12 @@ python scripts/build-feature-report.py
 ```
 
 The default output is `output/pdf/FEATURE_REPORT.pdf`. Local links in the PDF are relative to that location; preserve the repository layout when sharing the whole documentation package. Images are embedded in the PDF, so reading its screenshots does not require the JPEG files or an internet connection. Linked source documents and the private CI run require their corresponding files or account access.
+
+### Credit
+
+This report and its figures are by Esad Kopru, all rights reserved. Whoever quotes or shows any part of them gives this reference:
+
+> Esad Kopru, Geospatial Web Lab, 2026, https://efkopru.github.io/geospatial-web-lab/
 
 ### Implementation references
 

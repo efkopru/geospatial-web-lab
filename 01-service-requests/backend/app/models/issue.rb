@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class Issue < ApplicationRecord
   CATEGORIES = %w[roads lighting drainage parks].freeze
   STATUSES = %w[new assigned in_progress resolved].freeze

@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 """Build the illustrated feature report with portrait text and landscape figures.
 
 Usage: python scripts/build-feature-report.py
@@ -398,7 +399,7 @@ class Report(BaseDocTemplate):
         super().__init__(str(path), pagesize=PORTRAIT, leftMargin=MARGIN,
                          rightMargin=MARGIN, topMargin=TOP, bottomMargin=BOTTOM,
                          title="Geospatial Web Lab | Illustrated feature report",
-                         author="Geospatial Web Lab",
+                         author="Esad Kopru",
                          subject="Five applications, feature explanations, screenshots, and verification boundaries",
                          pageCompression=1)
         self.source_name = source_name
@@ -426,7 +427,7 @@ class Report(BaseDocTemplate):
         canvas.setLineWidth(0.5)
         canvas.line(MARGIN, 35, width - MARGIN, 35)
         canvas.setFont(BODY, 7.5)
-        canvas.drawString(MARGIN, 23, f"{self.source_name} | Synthetic application data")
+        canvas.drawString(MARGIN, 23, f"{HELPERS.CREDIT} | {self.source_name} | Synthetic application data")
         canvas.drawRightString(width - MARGIN, 23, str(doc.page))
         canvas.restoreState()
 

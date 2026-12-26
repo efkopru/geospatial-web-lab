@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import {test,expect} from '@playwright/test';
 test('parcel selection, async calculation, comparison and export persist',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));

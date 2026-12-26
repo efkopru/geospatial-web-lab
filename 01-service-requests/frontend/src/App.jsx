@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { api, useSession, AppShell, Login, GeoMap, Stat, useLive, usePolling, downloadJson } from '@geo/shared';
 import './service.css';

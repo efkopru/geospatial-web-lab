@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 import {createRequire} from 'node:module';

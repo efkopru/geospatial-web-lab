@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import {test,expect} from '@playwright/test';
 
 test('account changes and logout propagate to other tabs without retaining their drafts',async({context})=>{

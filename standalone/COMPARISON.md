@@ -1,5 +1,7 @@
 # Full-stack and standalone editions
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../LICENSE).
+
 The standalone suite adds five separate browser applications. It preserves the original projects and their backend implementations. Both editions use synthetic data and related interfaces, but they demonstrate different engineering responsibilities.
 
 The full-stack edition demonstrates Rails APIs, server permissions, PostGIS, durable records, background jobs and authenticated change notifications. The standalone edition demonstrates browser interaction, local persistence and portable static delivery. No standalone action reads or changes a full-stack database.

@@ -1,5 +1,7 @@
 # Standalone Data Quality Portal
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../../LICENSE).
+
 This separate browser application reproduces the upload, review, approval, and export workflow using local data. The original Rails/PostGIS application in `../../02-data-quality-portal` is unchanged. There is no Rails API, Redis queue, worker process, or WebSocket dependency in this edition.
 
 Use the [standalone launcher instructions](../README.md) to install dependencies, start this app, and build its static files. Serve it through localhost or HTTPS; do not open `index.html` using a `file:` URL. SHA-256 approval requires a secure browser context.

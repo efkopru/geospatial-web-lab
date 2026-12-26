@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 // Several files are copied rather than shared so that each application stays an independent
 // stack and the standalone folder stays a separate checkout. These copies must stay identical:
 // a fix made in one copy has to be made in all of them.

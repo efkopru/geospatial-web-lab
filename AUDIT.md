@@ -1,5 +1,7 @@
 # Audit and fixes
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](LICENSE).
+
 The subsequent [second audit](AUDIT_SECOND_PASS.md) records additional reproduced flaws and fixes. [VERIFICATION.md](VERIFICATION.md) contains the latest combined results.
 
 Audited locally on 2026-09-29 across all five applications. The work covered authentication, permissions, asynchronous jobs, concurrent updates, frontend state, spatial geometry, startup, and deployment configuration.

@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class ApplicationController < ActionController::Base
  protect_from_forgery with: :exception
  # Every request names the keys it sends, so Rails does not also nest JSON parameters under the

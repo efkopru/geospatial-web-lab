@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import React,{useEffect,useRef,useState} from 'react';
 import Map from '@arcgis/core/Map';
 import MapView from '@arcgis/core/views/MapView';
@@ -46,5 +47,5 @@ export default function GeoMap({features=[],onSelect,selectedId,center=[-96.8,32
  useEffect(()=>{if(!layer.current)return;const list=Array.isArray(features)?features:features?.features||[];source.current=list;revision.current+=1;layer.current.removeAll();layer.current.addMany(list.flatMap((feature,index)=>[graphicOptions(feature,index,selectedId),badgeOptions(feature,index)]).filter(Boolean).map(options=>new Graphic(options)));},[features,selectedId,ready]);
  useEffect(()=>{if(view.current)view.current.center=[longitude,latitude];},[longitude,latitude]);
  useEffect(()=>{if(view.current)view.current.zoom=zoom;},[zoom]);
- return <div className="geo-map" style={height?{height}:undefined}><div ref={node} className="map-canvas" role="region" aria-label="Interactive geographic map"/><div className="map-controls"><button type="button" aria-label="Zoom in" onClick={()=>{if(view.current)view.current.zoom+=1;}}>+</button><button type="button" aria-label="Zoom out" onClick={()=>{if(view.current)view.current.zoom-=1;}}>−</button></div>{error&&<div className="map-error" role="alert">Map could not load: {error}</div>}<MissingFiles/><span className="map-label">ArcGIS · WGS 84</span><a className="map-attribution" href={`${SERVICES}${services[0]}/MapServer`} target="_blank" rel="noreferrer">{credit}</a></div>;
+ return <div className="geo-map" style={height?{height}:undefined}><div ref={node} className="map-canvas" role="region" aria-label="Interactive geographic map"/><div className="map-controls"><button type="button" aria-label="Zoom in" onClick={()=>{if(view.current)view.current.zoom+=1;}}>+</button><button type="button" aria-label="Zoom out" onClick={()=>{if(view.current)view.current.zoom-=1;}}>−</button></div>{error&&<div className="map-error" role="alert">Map could not load: {error}</div>}<MissingFiles/><span className="map-credit">App © 2026 Esad Kopru</span><span className="map-label">ArcGIS · WGS 84</span><a className="map-attribution" href={`${SERVICES}${services[0]}/MapServer`} target="_blank" rel="noreferrer">{credit}</a></div>;
 }

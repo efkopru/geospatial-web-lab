@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 module ApplicationCable
   class Connection < ActionCable::Connection::Base
     identified_by :current_user, :login_session_id

@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class ScenarioCalculator
  SQFT_PER_M2 = 10.76391041671
  def self.call(scenario)

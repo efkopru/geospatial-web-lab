@@ -1,5 +1,7 @@
 # Geospatial Web Lab: portfolio content and implementation brief
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](LICENSE).
+
 Prepared September 29, 2026; facts and evidence refreshed October 20, 2026. This document covers **five applications with two editions each**: the original full-stack implementations and separate standalone browser implementations.
 
 Use sections 1 and 2 as public portfolio content. Sections 3 through 6 are implementation notes and evidence references for the portfolio maintainer. This is a content handoff; it does not change or publish the portfolio website.

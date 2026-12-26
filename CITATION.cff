@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you quote or use any part of this project, credit it with this reference. All rights are reserved: LICENSE has the terms."
+title: "Geospatial Web Lab"
+type: software
+abstract: >-
+  Five geospatial learning applications, each with a Rails API, a React interface and a
+  PostgreSQL/PostGIS database, and five browser editions of them that need no server. All
+  application data is synthetic.
+authors:
+  - family-names: "Kopru"
+    given-names: "Esad"
+    website: "https://www.ekopru.com/"
+date-released: 2026-12-26
+url: "https://efkopru.github.io/geospatial-web-lab/"
+repository-code: "https://github.com/efkopru/geospatial-web-lab"
+license-url: "https://github.com/efkopru/geospatial-web-lab/blob/main/LICENSE"

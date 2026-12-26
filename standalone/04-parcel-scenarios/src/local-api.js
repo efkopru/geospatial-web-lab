@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import { check, oneOf, between, position, atLeast, uniqueIds, refersTo, counterAbove } from '../../shared/backup-check.js';
 const EARTH_RADIUS_M = 6371008.8;
 const SQFT_PER_M2 = 10.76391041671;

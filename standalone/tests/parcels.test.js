@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { seed, handle, calculateScenario, rectangleAreaM2, MAX_SCENARIOS_PER_USER } from '../04-parcel-scenarios/src/local-api.js';

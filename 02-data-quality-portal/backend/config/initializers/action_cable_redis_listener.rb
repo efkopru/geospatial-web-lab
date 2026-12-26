@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 # Action Cable's Redis listener retries a lost connection `reconnect_attempts` times (by default
 # once, immediately) and then ends its thread. Rails 8.1 never starts another listener, so every
 # live update stops until the process restarts, and a Redis restart outlasts one retry. Each failed

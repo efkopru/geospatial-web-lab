@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 // ArcGIS polygon rings use clockwise exteriors and counterclockwise holes.
 // GeoJSON commonly uses the opposite winding. Preserve every polygon's ring
 // role when flattening MultiPolygons, and never reverse the source coordinates.

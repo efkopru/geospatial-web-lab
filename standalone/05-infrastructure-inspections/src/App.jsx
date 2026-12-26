@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { api, useSession, Login, AppShell, Stat, useLive, usePolling } from '@geo/shared';
 import { lazyMap } from '@geo/shared/map-files.jsx';

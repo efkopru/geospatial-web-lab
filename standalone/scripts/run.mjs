@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {dirname,resolve,join} from 'node:path';

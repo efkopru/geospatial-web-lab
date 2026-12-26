@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class Scenario < ApplicationRecord
  belongs_to :user
  validates :name, presence: true, length: {maximum: 100}

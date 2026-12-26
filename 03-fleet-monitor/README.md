@@ -1,5 +1,7 @@
 # Fleet and geofence monitor
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../LICENSE).
+
 Rails, React, PostGIS, Sidekiq, Redis, and Action Cable application for exploring fleet telemetry using **synthetic data only**. Ten seeded vehicles follow looping routes around a fictional Dallas operations area. The UI always labels this as a simulation.
 
 ## Implemented workflows

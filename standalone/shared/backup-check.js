@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 // Explicit checks for a restored backup's state. A backup file is untrusted input, so every
 // collection is checked field by field, including collections that start empty, before it can
 // replace local data. The first problem is reported with its location, for example

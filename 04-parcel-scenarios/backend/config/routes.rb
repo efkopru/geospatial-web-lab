@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 Rails.application.routes.draw do
  get '/up', to: 'health#show'
  mount ActionCable.server => '/cable'

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 # Never signal a PID until its cwd and command identify this checkout's process.
 runtime_command_matches() {
  local args="$1" kind="$2" command arg1 arg2 arg3 arg4 rest script action

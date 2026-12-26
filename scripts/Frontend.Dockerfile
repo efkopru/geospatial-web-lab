@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 FROM node:24-alpine AS build
 WORKDIR /workspace
 COPY package.json package-lock.json ./

@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import React,{useState,useEffect,useRef,Suspense} from 'react';
 import {getRuntime,download} from './runtime.js';
 import {lazyMap} from './map-files.jsx';
@@ -19,7 +20,7 @@ export function useLive(channel,onReceived){
 }
 export function usePolling(refresh,ms=10000){const callback=useRef(refresh);callback.current=refresh;useEffect(()=>{const timer=setInterval(()=>callback.current?.(),ms);return()=>clearInterval(timer);},[ms]);}
 export function Login({onLogin,error,title='Geo Lab'}){
- return <main className="login-page"><div className="login-art"><h1>{title}</h1><p>Synthetic data, running entirely in your browser.</p></div><section className="login-form"><h2>Choose a demo role</h2><p>Roles change the visible workflow. They are not authentication or a security boundary. All records stay in this browser.</p>{getRuntime().users.map(user=><button key={user.id} className="secondary" onClick={()=>onLogin({user_id:user.id})}>{user.name} ({user.role})</button>)}{error&&<Notice error>{error}</Notice>}</section></main>;
+ return <main className="login-page"><div className="login-art"><h1>{title}</h1><p>Synthetic data, running entirely in your browser. By Esad Kopru.</p></div><section className="login-form"><h2>Choose a demo role</h2><p>Roles change the visible workflow. They are not authentication or a security boundary. All records stay in this browser.</p>{getRuntime().users.map(user=><button key={user.id} className="secondary" onClick={()=>onLogin({user_id:user.id})}>{user.name} ({user.role})</button>)}{error&&<Notice error>{error}</Notice>}</section></main>;
 }
 export function AppShell({title,subtitle,user,onLogout,actions,figures,nav,children}){
  const runtime=getRuntime();const [,render]=useState(0);const [confirm,setConfirm]=useState(false);const [busy,setBusy]=useState(false);
@@ -46,7 +47,7 @@ export function AppShell({title,subtitle,user,onLogout,actions,figures,nav,child
   {pending&&<section className="demo-dialog" role="alertdialog" aria-label="Restore standalone backup"><p>Replace this standalone app's local data with <strong>{pending.name}</strong>{pending.exportedAt?` (exported ${new Date(pending.exportedAt).toLocaleString()})`:''}? Current local edits are discarded. Full-stack application data is unaffected.</p><div><button disabled={busy} onClick={restore}>Restore backup</button><button className="secondary" disabled={busy} onClick={()=>setPending(null)}>Cancel</button></div></section>}
   <header className="app-header"><div className="app-bar"><div className="app-title"><h1>{title}</h1>{subtitle&&<p>{subtitle}</p>}</div>{figures&&<div className="figures">{figures}</div>}{actions&&<div className="app-actions">{actions}</div>}</div>{nav}</header>
   <main className="workspace"><Notice error>{runtime.meta.error}</Notice>{children}</main>
-  <footer className="app-footer"><span>Geospatial Web Lab, {title}</span><span>{runtime.meta.persistent?'Saved in this browser (IndexedDB)':'Browser storage unavailable'}{runtime.meta.savedAt?` · Saved ${new Date(runtime.meta.savedAt).toLocaleTimeString()}`:''}</span><span>{runtime.id.startsWith('05-')?'Synthetic elevations. Not operational data.':'Internet required for ArcGIS basemaps. Not operational data.'}</span><a href={`${import.meta.env.BASE_URL}THIRD_PARTY_NOTICES.md`}>Third-party notices</a></footer>
+  <footer className="app-footer"><span>Geospatial Web Lab, {title}. © 2026 <a href="https://www.ekopru.com/" rel="author">Esad Kopru</a>, <a href="https://github.com/efkopru/geospatial-web-lab/blob/main/LICENSE" rel="license">all rights reserved</a></span><span>{runtime.meta.persistent?'Saved in this browser (IndexedDB)':'Browser storage unavailable'}{runtime.meta.savedAt?` · Saved ${new Date(runtime.meta.savedAt).toLocaleTimeString()}`:''}</span><span>{runtime.id.startsWith('05-')?'Synthetic elevations. Not operational data.':'Internet required for ArcGIS basemaps. Not operational data.'}</span><a href={`${import.meta.env.BASE_URL}THIRD_PARTY_NOTICES.md`}>Third-party notices</a></footer>
  </div>;
 }
 export function Stat({label,value,hint}){return <div className="stat"><span>{label}</span><strong>{value??'0'}</strong>{hint&&<small>{hint}</small>}</div>;}

@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 # Keeps request logs small and free of uploaded data.
 #
 # Rails writes every parameter of a request to the log before any before_action runs, so a

@@ -1,5 +1,7 @@
 # Parcel scenario explorer
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../LICENSE).
+
 Rails + React application for choosing synthetic parcels, saving development assumptions, comparing calculated scenarios, and exporting reproducible snapshots. Accounts own their scenarios independently.
 
 ## Run

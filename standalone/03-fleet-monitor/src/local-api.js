@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import { check, orNull, oneOf, position, atLeast, longitude as validLongitude, latitude as validLatitude, uniqueIds, refersTo, counterAbove } from '../../shared/backup-check.js';
 // Synthetic fleet domain. No Rails, database server, or WebSocket is required.
 export const HISTORY_LIMIT = 360;

@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import http from 'node:http';
 import {readFile,realpath,stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';

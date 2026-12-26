@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { seed, handle, advance, recordTelemetry, controlReplay, coversPoint, validRing, distanceMeters, start, HISTORY_LIMIT, EVENT_LIMIT } from '../03-fleet-monitor/src/local-api.js';

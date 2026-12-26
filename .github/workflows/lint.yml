@@ -37,6 +37,8 @@ jobs:
         run: npm run lint
       - name: Check that copied files are still identical
         run: node --test tests/shared-copies.node.mjs
+      - name: Check that everything names its author
+        run: node --test tests/credits.node.mjs
 
   brakeman:
     name: Brakeman

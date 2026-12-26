@@ -1,5 +1,7 @@
 # Second audit
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](LICENSE).
+
 Performed on 2026-09-29 after the first audit. This pass reproduced additional failures in account changes, asynchronous work, input validation, and runtime scripts. No database migrations were required.
 
 ## Findings and fixes

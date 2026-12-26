@@ -1,5 +1,7 @@
 # Standalone parcel scenario explorer
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../../LICENSE).
+
 This browser edition preserves the parcel selection, planning formulas, saved comparisons and exports from the full-stack learning app. It uses synthetic data and IndexedDB through the shared standalone runtime. No Rails API, PostGIS database or worker runs in this edition.
 
 Follow the [suite setup instructions](../README.md). From `standalone`, `npm run dev:4` starts this app at [127.0.0.1:5274](http://127.0.0.1:5274/). The combined launcher also starts the comparison gallery. The original full-stack UI remains on port 5174.

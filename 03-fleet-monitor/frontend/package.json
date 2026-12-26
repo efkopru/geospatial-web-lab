@@ -1,6 +1,7 @@
 {
   "name": "@geo/fleet-monitor",
   "version": "1.0.0",
+  "author": "Esad Kopru (https://www.ekopru.com/)",
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class CreateUsers < ActiveRecord::Migration[8.1]
  def change
   enable_extension "postgis"

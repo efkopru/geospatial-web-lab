@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class User < ApplicationRecord
  has_many :login_sessions, dependent: :delete_all
  has_secure_password

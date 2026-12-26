@@ -1,5 +1,7 @@
 # Geospatial Web Lab: standalone browser editions
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../LICENSE).
+
 Five separate browser applications preserve the original interfaces and useful workflows while replacing Rails APIs, PostGIS databases, Redis, Sidekiq and Action Cable with local JavaScript and browser storage. The original full-stack projects remain in their existing repository folders and are unchanged by these additions.
 
 These editions use synthetic data. They are suitable for interactive demonstrations and learning. A public copy runs at [https://efkopru.github.io/geospatial-web-lab/](https://efkopru.github.io/geospatial-web-lab/). They are not operational systems, authenticated multi-user applications or exact replacements for the original spatial engines. Read [COMPARISON.md](COMPARISON.md) for the feature and architecture differences.
@@ -115,7 +117,7 @@ Built app pages carry a Content-Security-Policy as their first `<meta>` element,
 
 `node scripts/benchmark.mjs` measures the local adapters at their storage limits; the latest results are in [VERIFICATION.md](VERIFICATION.md#performance-baseline-october-1-2026).
 
-Generated `dist`, dependency directories and local output are excluded by this suite's `.gitignore`. Commit source and lockfiles; rebuild static files when preparing a deployment. [Third-party notices](THIRD_PARTY_NOTICES.md) and license copies are included with the app builds and assembled gallery.
+Generated `dist`, dependency directories and local output are excluded by this suite's `.gitignore`. Commit source and lockfiles; rebuild static files when preparing a deployment. [Third-party notices](THIRD_PARTY_NOTICES.md) and license copies are included with the app builds and assembled gallery. The gallery, every app's footer and every map name the author; keep them in any copy you may make.
 
 ## Verification commands
 

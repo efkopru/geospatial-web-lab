@@ -1,5 +1,7 @@
 # Geospatial Web Lab
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](LICENSE).
+
 Five full-stack learning applications, each with its own Rails backend, React frontend, PostgreSQL/PostGIS database, API, tests, and Docker Compose configuration. This is a **learning and portfolio project using synthetic application data**. Container builds and startup are verified in CI. The standalone browser editions are published at [https://efkopru.github.io/geospatial-web-lab/](https://efkopru.github.io/geospatial-web-lab/); the full-stack applications are not publicly hosted.
 
 ## Applications
@@ -62,7 +64,11 @@ wsl -d Ubuntu -u root -- bash "$wslProject/scripts/test-backends.sh"
 
 ## Data, credits and license
 
-The map basemap is an external Esri service. Original project material is published with [all rights reserved](LICENSE); public source does not grant an additional reuse or redistribution license. Third-party software, basemaps, and assets retain their own licenses and terms; see the [preserved notices](standalone/THIRD_PARTY_NOTICES.md).
+© 2026 Esad Kopru. Original project material is published with [all rights reserved](LICENSE); public source does not grant an additional reuse or redistribution license. Whoever quotes or uses any part of it, with permission or as the law allows, gives this reference:
+
+> Esad Kopru, Geospatial Web Lab, 2026, https://efkopru.github.io/geospatial-web-lab/
+
+The map basemap is an external Esri service. Third-party software, basemaps, and assets retain their own licenses and terms; see the [preserved notices](standalone/THIRD_PARTY_NOTICES.md).
 
 ## More detail
 

@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 User.find_or_create_by!(email: "staff@example.test") { |u| u.name = "Fleet operator"; u.role = "staff"; u.password = "Learning123!" }
 User.find_or_create_by!(email: "reporter@example.test") { |u| u.name = "Fleet observer"; u.role = "reporter"; u.password = "Learning123!" }
 ReplayControl.instance

@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 import {check,orNull,oneOf,between,latitude,longitude,uniqueIds,refersTo,counterAbove} from '../../shared/backup-check.js';
 const CATEGORIES=['roads','lighting','drainage','parks'];
 const STATUSES=['new','assigned','in_progress','resolved'];

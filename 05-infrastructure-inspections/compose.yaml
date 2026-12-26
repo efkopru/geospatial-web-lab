@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 name: geolab-infrastructure-inspections
 # Every service keeps at most 50 MB of container logs and cannot gain privileges after it starts.
 x-logging: &logging

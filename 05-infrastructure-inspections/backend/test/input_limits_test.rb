@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 require 'test_helper'
 
 # Unusual input answers 422 instead of a server error, one account may record a limited number

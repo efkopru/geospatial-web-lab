@@ -1,5 +1,7 @@
 # How to use Geospatial Web Lab
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](LICENSE).
+
 Setup, operation, and demonstration guide for the five learning applications. All bundled operational data is synthetic. Use [README.md](README.md) for the project overview and [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) for portfolio context. Verification evidence is recorded in [VERIFICATION.md](VERIFICATION.md), dated September 29, 2026.
 
 ## 1. Prerequisites

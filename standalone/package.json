@@ -1,6 +1,7 @@
 {
   "name": "geospatial-web-lab-standalone",
   "version": "1.0.0",
+  "author": "Esad Kopru (https://www.ekopru.com/)",
   "private": true,
   "type": "module",
   "engines": {

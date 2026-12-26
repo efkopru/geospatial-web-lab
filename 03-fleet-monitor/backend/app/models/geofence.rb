@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class Geofence < ApplicationRecord
   has_many :geofence_memberships, dependent: :delete_all
   has_many :geofence_events, dependent: :delete_all

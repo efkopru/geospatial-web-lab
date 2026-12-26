@@ -1,5 +1,7 @@
 # 3D infrastructure inspections
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../LICENSE).
+
 Full-stack Rails and React application for a synthetic foothills utility corridor, using CesiumJS, PostGIS, Sidekiq, Redis, and Action Cable. Eight poles, towers, and control cabinets have separate base elevations and structure heights. The seed data and all derived surfaces are synthetic.
 
 ## Implemented workflows

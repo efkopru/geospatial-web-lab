@@ -1,3 +1,4 @@
+// Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 // Records which requests a page lost, so that a failure on a remote host can be diagnosed from the
 // log alone. The browser names only the module that was imported; the file that actually failed can
 // be any file that module depends on.

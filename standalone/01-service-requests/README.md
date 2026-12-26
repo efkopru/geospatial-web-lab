@@ -1,5 +1,7 @@
 # Civic Works standalone
 
+By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../../LICENSE).
+
 From the standalone suite directory, install dependencies with `npm ci`, then run `npm run dev:1`. Open [Civic Works](http://127.0.0.1:5271/). This individual launcher does not start the comparison gallery. The original full-stack application remains on port 5171. See the [suite README](../README.md) for the combined gallery launcher, browser requirements and production preview.
 
 The copied interface supports creation, map/register selection, text/category/status/distance filters, assignment, valid lifecycle transitions, stale edit checks, GeoJSON imports with row findings and duplicate detection, and CSV snapshots. Data persists in this app's separate IndexedDB database. Reset restores six synthetic requests. Staff/reporter/crew selection is a demonstration, not authentication.

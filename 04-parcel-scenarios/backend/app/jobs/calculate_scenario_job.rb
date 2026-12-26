@@ -1,3 +1,4 @@
+# Copyright 2026 Esad Kopru, https://efkopru.github.io/geospatial-web-lab/. All rights reserved: see LICENSE.
 class CalculateScenarioJob < ApplicationJob
  # A failed scenario is retried from the app, which advances its revision. Sidekiq's own
  # retries would only find it failed and log the same error again for weeks.
