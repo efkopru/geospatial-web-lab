@@ -2,7 +2,7 @@
 
 By [Esad Kopru](https://www.ekopru.com/), 2026. All rights reserved; any use must [credit the author](../LICENSE).
 
-A functional Rails, React, PostgreSQL/PostGIS training application for mapped service requests. Data is synthetic and centered near Lewisville, Texas. This application is a learning implementation, not a connection to municipal systems.
+A functional Rails, React, PostgreSQL/PostGIS training application for mapped service requests. Data is synthetic and centered on a city in North Texas. This application is a learning implementation, not a connection to municipal systems.
 
 ## Run
 

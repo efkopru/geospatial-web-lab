@@ -36,7 +36,7 @@ The PDF uses portrait pages for explanations and landscape pages for screenshots
 
 **Visual references: Figures 01-04 follow this chapter.**
 
-Civic Works connects a reported problem, its geographic position, the staff member responsible for it, and its progress toward resolution. The example service area is near Lewisville, Texas. Requests, people, assignments, and imported records are synthetic. The application does not connect to a municipal work-order system.
+Civic Works connects a reported problem, its geographic position, the staff member responsible for it, and its progress toward resolution. The example service area is in North Texas. Requests, people, assignments, and imported records are synthetic. The application does not connect to a municipal work-order system.
 
 The frontend runs on port 5171 and its Rails API on 3101. A reporter can create requests and read their own records. Staff can see all requests, assign work, change lifecycle states, and use imports and reports. The additional `crew@example.test` staff account supports a second, independent editing session.
 

@@ -162,7 +162,7 @@ function Workspace({ user, logout }) {
   const features = useMemo(() => ({ type: 'FeatureCollection', features: issues.map(issue => ({ type: 'Feature', id: issue.id, geometry: { type: 'Point', coordinates: [issue.longitude, issue.latitude] }, properties: { id: issue.id, title: issue.title, label: issue.title, category: issue.category, status: issue.status, color: COLORS[issue.status] } })) }), [issues]);
   const select = (value) => setSelectedId(typeof value === 'object' ? value?.properties?.id ?? value?.attributes?.id ?? value?.id : value);
   const save = (issue) => { if (issue) setData(previous => ({ ...previous, issues: previous.issues.map(old => old.id === issue.id ? issue : old) })); refresh(); };
-  return <AppShell title="Civic Works" subtitle="Lewisville service requests, run from this browser" user={user} onLogout={logout}
+  return <AppShell title="Civic Works" subtitle="Sample service requests, run from this browser" user={user} onLogout={logout}
     figures={<><Stat label="Matching requests" value={data.total_count} /><Stat label="Awaiting assignment" value={data.counts.new || 0} /><Stat label="Active work" value={(data.counts.assigned || 0) + (data.counts.in_progress || 0)} /><Stat label="Resolved" value={data.counts.resolved || 0} /></>}
     actions={<button className="sr-create" onClick={() => setShowCreate(true)}>+ New request</button>}
     nav={<nav className="sr-tabs" aria-label="Workspace views"><button aria-current={tab === 'requests' ? 'page' : undefined} onClick={() => setTab('requests')}>Request workspace</button>{isStaff && <button aria-current={tab === 'data' ? 'page' : undefined} onClick={() => setTab('data')}>Imports & reports</button>}</nav>}>
